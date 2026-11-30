@@ -90,7 +90,7 @@
         <!-- 0. Sunday Sermon Hero Banner (주일설교 대표 대문 + 결단/적용) -->
         <div id="home-sermon-card" class="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
           <div id="home-sermon-img-wrap" class="hidden relative bg-stone-100">
-            <img id="home-sermon-img" src="" alt="주일설교 이미지" class="w-full h-44 object-cover" />
+            <img id="home-sermon-img" src="" alt="주일설교 이미지" class="w-full h-auto max-h-[560px] object-contain mx-auto bg-stone-50" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-bold">주일예배 설교</span>
           </div>
           <div id="home-sermon-body" class="p-4 space-y-2">
@@ -346,7 +346,7 @@
               <span class="text-xs font-semibold text-slate-700">📷 주일설교 이미지 첨부하기 (홈 대표 대문 자동 반영)</span>
             </label>
             <div id="sermon-preview-wrap" class="hidden relative">
-              <img id="sermon-preview-img" src="" alt="설교 미리보기" class="w-full h-36 object-cover rounded-xl border border-stone-200" />
+              <img id="sermon-preview-img" src="" alt="설교 미리보기" class="w-full h-auto max-h-[420px] object-contain mx-auto bg-stone-50 rounded-xl border border-stone-200" />
             </div>
             <textarea id="sermon-decision-input" rows="2" placeholder="이번 주 주일설교 결단 내용을 적어주세요 (+20점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
             <div class="flex items-center justify-between">
