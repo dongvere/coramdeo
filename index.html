@@ -331,120 +331,7 @@
           </p>
         </div>
 
-                <!-- 1. Sunday Sermon Card (예배 > 주일설교 이미지 + 결단 +20점 + 적용 +30점) -->
-        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold text-[#991B1B] uppercase">예배 · 주일설교</span>
-              <h3 class="text-sm font-bold text-slate-900">주일설교 이미지 & 결단·적용</h3>
-            </div>
-            <span class="text-[11px] font-semibold text-[#991B1B] bg-red-50 px-2 py-0.5 rounded-full border border-red-200">결단+20 · 적용+30</span>
-          </div>
-          <div class="space-y-2">
-            <label class="block rounded-xl border border-dashed border-stone-300 bg-stone-50 p-3 text-center cursor-pointer hover:bg-stone-100 transition">
-              <input id="sermon-img-input" type="file" accept="image/*" class="hidden" />
-              <span class="text-xs font-semibold text-slate-700">📷 주일설교 이미지 첨부하기 (홈 대표 대문 자동 반영)</span>
-            </label>
-            <div id="sermon-preview-wrap" class="hidden relative">
-              <img id="sermon-preview-img" src="" alt="설교 미리보기" class="w-full h-auto max-h-[420px] object-contain mx-auto bg-stone-50 rounded-xl border border-stone-200" />
-            </div>
-            <textarea id="sermon-decision-input" rows="2" placeholder="이번 주 주일설교 결단 내용을 적어주세요 (+20점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
-            <div class="flex items-center justify-between">
-              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input id="sermon-applied-check" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
-                삶에 적용 완료 (+30점)
-              </label>
-              <button id="btn-save-sermon" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">설교 결단 저장</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. QT Journal Card (묵상 > 결단 +10점 / 적용 +20점) -->
-        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold text-amber-700 uppercase">말씀 묵상 (QT)</span>
-              <h3 class="text-sm font-bold text-slate-900">묵상 결단 & 적용 기록</h3>
-            </div>
-            <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">결단+10 · 적용+20</span>
-          </div>
-          <div class="space-y-2">
-            <textarea id="qt-decision-input" rows="2" placeholder="오늘 큐티를 통해 결단한 내용을 적어주세요 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
-            <div class="flex items-center justify-between">
-              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input id="qt-applied-check" type="checkbox" class="rounded border-stone-300 text-amber-600" />
-                오늘 적용 완료 (+20점)
-              </label>
-              <button id="btn-add-qt" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">묵상 기록</button>
-            </div>
-          </div>
-          <div id="qt-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- 3. Evangelism Tae-sin-ja Card (전도 > 태신자 노력+10, 초청+50, 등록+100, 세례+1000) -->
-        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold text-[#991B1B] uppercase">전도 · 영혼 구원</span>
-              <h3 class="text-sm font-bold text-slate-900">태신자 기록 & 단계별 열매</h3>
-            </div>
-            <span class="text-[10px] font-semibold text-slate-600 bg-stone-100 px-2 py-0.5 rounded-full">노력10·초청50·등록100·세례1000</span>
-          </div>
-          <div class="space-y-2">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="ev-name" type="text" placeholder="태신자 성명" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
-              <input id="ev-relation" type="text" placeholder="관계 (예: 직장동료, 친구)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
-            </div>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-stone-50 p-2.5 rounded-xl border border-stone-200">
-              <label class="flex items-center justify-between gap-1">
-                <span><input id="ev-chk-effort" type="checkbox" class="mr-1" />노력(+10)</span>
-                <input id="ev-date-effort" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
-              </label>
-              <label class="flex items-center justify-between gap-1">
-                <span><input id="ev-chk-invite" type="checkbox" class="mr-1" />초청(+50)</span>
-                <input id="ev-date-invite" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
-              </label>
-              <label class="flex items-center justify-between gap-1">
-                <span><input id="ev-chk-reg" type="checkbox" class="mr-1" />등록(+100)</span>
-                <input id="ev-date-reg" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
-              </label>
-              <label class="flex items-center justify-between gap-1">
-                <span><input id="ev-chk-baptism" type="checkbox" class="mr-1" />세례(+1000)</span>
-                <input id="ev-date-baptism" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
-              </label>
-            </div>
-            <button id="btn-add-evangelism" class="w-full py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">태신자 등록하기</button>
-          </div>
-          <div id="evangelism-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- Prayer Journal Section (기도 직접 작성·누적·성취 체크) -->
-        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold text-[#991B1B] uppercase">기도 노트 (작성+10 · 응답+100)</span>
-              <h3 class="text-sm font-bold text-slate-900">기도 제목 작성 및 응답 누적</h3>
-            </div>
-            <span id="prayer-stats-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">0건 중 0건 응답</span>
-          </div>
-          <div class="space-y-2">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="prayer-title" type="text" placeholder="기도 제목" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
-              <input id="prayer-target" type="text" placeholder="중보대상자 (예: 본인, 가족)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
-            </div>
-            <textarea id="prayer-content" rows="2" placeholder="구체적인 기도 내용을 적어보세요..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
-            <div class="flex items-center justify-between">
-              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input id="prayer-answered" type="checkbox" class="rounded border-stone-300 text-[#991B1B] focus:ring-[#991B1B]" />
-                성취(응답) 완료
-              </label>
-              <button id="btn-add-prayer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">기도 기록하기</button>
-            </div>
-          </div>
-          <div id="prayer-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- Intensive Training Custom Input Section -->
+                <!-- Intensive Training Custom Input Section -->
         <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -806,7 +693,213 @@
     </div>
   </div>
 
-  <!-- Toast -->
+    <!-- Worship (Sermon) Dedicated Page: Write + Archive -->
+  <div id="sermon-archive-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="sermon-archive-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">예배 · 주일설교 기록 & 보관함</h3>
+          <p class="text-[10px] text-slate-500">결단 +20점 · 적용 완료 +30점</p>
+        </div>
+      </div>
+      <span id="sermon-archive-total" class="text-xs font-bold text-[#991B1B]">0건</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="sermon-date-input" class="text-xs font-semibold text-slate-700">설교 날짜</label>
+          <input id="sermon-date-input" type="date" class="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold text-slate-800" />
+        </div>
+        <label class="block rounded-xl border border-dashed border-stone-300 bg-stone-50 p-3 text-center cursor-pointer hover:bg-stone-100 transition">
+          <input id="sermon-img-input" type="file" accept="image/*" class="hidden" />
+          <span class="text-xs font-semibold text-slate-700">📷 주일설교 이미지 첨부하기 (홈 대표 대문 자동 반영)</span>
+        </label>
+        <div id="sermon-preview-wrap" class="hidden relative">
+          <img id="sermon-preview-img" src="" alt="설교 미리보기" class="w-full h-auto max-h-[420px] object-contain mx-auto bg-stone-50 rounded-xl border border-stone-200" />
+        </div>
+        <textarea id="sermon-decision-input" rows="2" placeholder="이번 주 주일설교 결단 내용을 적어주세요 (+20점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="sermon-applied-check" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
+            삶에 적용 완료 (+30점)
+          </label>
+          <button id="btn-save-sermon" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">설교 결단 저장</button>
+        </div>
+      </div>
+      <div id="sermon-archive-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- QT Dedicated Page: Write + Archive -->
+  <div id="qt-archive-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="qt-archive-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">말씀 묵상 (QT) 기록 & 보관함</h3>
+          <p class="text-[10px] text-slate-500">결단 +10점 · 적용 완료 +20점</p>
+        </div>
+      </div>
+      <span id="qt-archive-total" class="text-xs font-bold text-amber-700">0건</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="qt-date-input" class="text-xs font-semibold text-slate-700">묵상 날짜</label>
+          <input id="qt-date-input" type="date" class="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold text-slate-800" />
+        </div>
+        <textarea id="qt-decision-input" rows="2" placeholder="오늘 큐티를 통해 결단한 내용을 적어주세요 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="qt-applied-check" type="checkbox" class="rounded border-stone-300 text-amber-600" />
+            오늘 적용 완료 (+20점)
+          </label>
+          <button id="btn-add-qt" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">묵상 기록</button>
+        </div>
+      </div>
+      <div id="qt-archive-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Prayer Dedicated Page: Write + Archive -->
+  <div id="prayer-page-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="prayer-page-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">기도 노트 작성 & 응답 보관함</h3>
+          <p class="text-[10px] text-slate-500">작성 +10점 · 응답(성취) +100점</p>
+        </div>
+      </div>
+      <span id="prayer-stats-badge" class="text-[11px] font-bold text-emerald-700">0건 중 0건 응답</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="prayer-title" type="text" placeholder="기도 제목" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+          <input id="prayer-target" type="text" placeholder="중보대상자 (예: 본인, 가족)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        </div>
+        <textarea id="prayer-content" rows="2" placeholder="구체적인 기도 내용을 적어보세요..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="prayer-answered" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
+            성취(응답) 완료 (+100점)
+          </label>
+          <button id="btn-add-prayer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">기도 기록하기</button>
+        </div>
+      </div>
+      <div id="prayer-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Evangelism (Tae-sin-ja) Dedicated Page: Write + Archive -->
+  <div id="evangelism-page-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="evangelism-page-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">전도 · 태신자 기록 & 보관함</h3>
+          <p class="text-[10px] text-slate-500">노력 10 · 초청 50 · 등록 100 · 세례 1,000점</p>
+        </div>
+      </div>
+      <span id="evangelism-total-badge" class="text-xs font-bold text-[#991B1B]">0명</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="ev-name" type="text" placeholder="태신자 성명" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+          <input id="ev-relation" type="text" placeholder="관계 (예: 직장동료, 친구)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+          <label class="flex items-center justify-between gap-1">
+            <span><input id="ev-chk-effort" type="checkbox" class="mr-1" />노력(+10)</span>
+            <input id="ev-date-effort" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+          </label>
+          <label class="flex items-center justify-between gap-1">
+            <span><input id="ev-chk-invite" type="checkbox" class="mr-1" />초청(+50)</span>
+            <input id="ev-date-invite" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+          </label>
+          <label class="flex items-center justify-between gap-1">
+            <span><input id="ev-chk-reg" type="checkbox" class="mr-1" />등록(+100)</span>
+            <input id="ev-date-reg" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+          </label>
+          <label class="flex items-center justify-between gap-1">
+            <span><input id="ev-chk-baptism" type="checkbox" class="mr-1" />세례(+1000)</span>
+            <input id="ev-date-baptism" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+          </label>
+        </div>
+        <button id="btn-add-evangelism" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">태신자 등록하기</button>
+      </div>
+      <div id="evangelism-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+    <!-- Fellowship Dedicated Page: Write + Archive (+10점) -->
+  <div id="fellowship-page-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="fellowship-page-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">교제 나눔 기록 & 보관함</h3>
+          <p class="text-[10px] text-slate-500">교제 기록 1건당 +10점</p>
+        </div>
+      </div>
+      <span id="fellowship-total-badge" class="text-xs font-bold text-[#991B1B]">0건</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="fl-time" type="text" placeholder="시간 (예: 11/30 저녁 7시)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+          <input id="fl-place" type="text" placeholder="장소 (예: 교회 카페)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        </div>
+        <input id="fl-people" type="text" placeholder="만난 이들 (예: 순원들, 바울 형제)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        <textarea id="fl-content" rows="2" placeholder="함께 나눈 말씀, 기도제목, 은혜의 내용을 적어보세요 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+        <button id="btn-add-fellowship" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">교제 기록하기 (+10점)</button>
+      </div>
+      <div id="fellowship-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+    <!-- Shared Activity Dedicated Page (선교·봉사·구제 보관함, +10점) -->
+  <div id="activity-page-modal" class="fixed inset-0 z-50 hidden flex-col bg-[#FAF8F5] max-w-[440px] mx-auto shadow-2xl">
+    <header class="sticky top-0 bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="activity-page-close" class="p-1.5 rounded-xl bg-stone-100 text-slate-700 hover:bg-stone-200">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h3 id="activity-page-title" class="text-sm font-bold text-slate-900">보관함</h3>
+          <p class="text-[10px] text-slate-500">기록 1건당 +10점</p>
+        </div>
+      </div>
+      <span id="activity-total-badge" class="text-xs font-bold text-[#991B1B]">0건</span>
+    </header>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="act-time" type="text" placeholder="시간 (예: 11/30 오후 2시)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+          <input id="act-place" type="text" placeholder="장소" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        </div>
+        <input id="act-people" type="text" placeholder="만난 이들 / 대상" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        <textarea id="act-content" rows="2" placeholder="나눈 내용 및 섬김 기록 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+        <button id="btn-add-activity" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">기록하기 (+10점)</button>
+      </div>
+      <div id="activity-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast --><!-- Toast -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg transition-all"></div>
 
   <script>
@@ -973,18 +1066,18 @@
     ];
 
     const TRAININGS = [
-      { id: 'worship', name: '예배', desc: '주일/일상 속 하나님을 높이는 공적·개인 예배', icon: 'church' },
+      { id: 'worship', name: '예배', desc: '주일/일상 속 하나님을 높이는 공적·개인 예배', icon: 'church', subPage: 'openSermonArchive()', subLabel: '설교 보관함 ↗' },
       { id: 'praise', name: '찬송·암송', desc: '찬양과 말씀 암송(오늘의 심비)으로 주님을 높임', icon: 'music', linkUrl: 'https://m.sarang.org/pub/recitation/simbi.asp', linkLabel: '오늘의 심비 ↗' },
       { id: 'bible', name: '성경 읽기', desc: '복음서와 오늘의 성경말씀을 직접 읽음', icon: 'book-open', linkUrl: 'https://www.youtube.com/playlist?list=PLONu2vegfV01tKPoYdEJSwRsUsAdavaz2', linkLabel: '사랑공동체 성경읽기 ↗' },
-      { id: 'qt', name: '말씀 묵상', desc: '말씀이 내 삶에 어떻게 적용되는지 깊이 묵상', icon: 'sparkles', linkUrl: 'https://m.sarang.org/pub/qt/qt.asp', linkLabel: '오늘의 큐티 ↗' },
-      { id: 'prayer', name: '기도', desc: '내 뜻을 관철함이 아닌 주님의 뜻을 구하는 대화', icon: 'heart-handshake' },
-      { id: 'service', name: '봉사', pts: 10, desc: '공동체와 이웃을 위해 시간과 재능을 드림 (+10점)', icon: 'hand-helping' },
-      { id: 'charity', name: '구제', pts: 10, desc: '어려운 이웃의 필요를 실제적으로 돕는 나눔 (+10점)', icon: 'gift' },
-      { id: 'offering', name: '헌금', desc: '모든 소유가 주님의 것임을 고백하는 청지기 훈련', icon: 'coins' },
-      { id: 'evangelism', name: '전도', desc: '삶과 입술로 예수 그리스도의 복음을 전함', icon: 'megaphone' },
-      { id: 'mission', name: '선교', pts: 10, desc: '이웃과 열방, 소외된 현장을 향한 파송의 마음 (+10점)', icon: 'globe' },
-      { id: 'fellowship', name: '교제', desc: '성도 간 서로 돌아보며 사랑과 은혜를 나눔', icon: 'users' },
-      { id: 'discipleship', name: '양육', pts: 10, desc: '말씀으로 다음 세대와 지체를 세워감 (+10점)', icon: 'sprout' }
+      { id: 'qt', name: '말씀 묵상', desc: '말씀이 내 삶에 어떻게 적용되는지 깊이 묵상', icon: 'sparkles', linkUrl: 'https://m.sarang.org/pub/qt/qt.asp', linkLabel: '오늘의 큐티 ↗', subPage: 'openQtArchive()', subLabel: '묵상 보관함 ↗' },
+      { id: 'prayer', name: '기도', desc: '내 뜻을 관철함이 아닌 주님의 뜻을 구하는 대화', icon: 'heart-handshake', subPage: 'openPrayerPage()', subLabel: '기도 보관함 ↗' },
+      { id: 'fellowship', name: '교제', desc: '성도 간 서로 돌아보며 사랑과 은혜를 나눔', icon: 'users', subPage: 'openFellowshipPage()', subLabel: '교제 보관함 ↗' },
+      { id: 'evangelism', name: '전도', desc: '삶과 입술로 예수 그리스도의 복음을 전함', icon: 'megaphone', subPage: 'openEvangelismPage()', subLabel: '전도 보관함 ↗' },
+      { id: 'mission', name: '선교', pts: 10, desc: '이웃과 열방, 소외된 현장을 향한 파송의 마음 (+10점)', icon: 'globe', subPage: "openActivityPage('mission')", subLabel: '선교 보관함 ↗' },
+      { id: 'service', name: '봉사', pts: 10, desc: '공동체와 이웃을 위해 시간과 재능을 드림 (+10점)', icon: 'hand-helping', subPage: "openActivityPage('service')", subLabel: '봉사 보관함 ↗' },
+      { id: 'charity', name: '구제', pts: 10, desc: '어려운 이웃의 필요를 실제적으로 돕는 나눔 (+10점)', icon: 'gift', subPage: "openActivityPage('charity')", subLabel: '구제 보관함 ↗' },
+      { id: 'discipleship', name: '양육', pts: 10, desc: '말씀으로 다음 세대와 지체를 세워감 (+10점)', icon: 'sprout' },
+      { id: 'offering', name: '헌금', pts: 10, desc: '모든 소유가 주님의 것임을 고백하는 청지기 훈련 (+10점)', icon: 'coins' }
     ];
 
     // --- 2. STATE MANAGEMENT ---
@@ -1062,8 +1155,13 @@
         baseLevel: 0,
         dailyTraining,
         sermon: { img: '', decision: '', applied: false, date: '' },
+        sermonLogs: [],
         qtLogs: [],
         evangelisms: [],
+        fellowshipLogs: [],
+        missionLogs: [],
+        serviceLogs: [],
+        charityLogs: [],
         prayers: [{ id: 'pr_1', title: '가족의 영적 평안', target: '가족', content: '매일 말씀 안에서 서로 사랑하고 화목하도록', answered: false, date: getDateStr(2) }],
         intensiveLogs: [{ id: 'int_1', title: '가을 말씀 사경회', content: '3일간 말씀 묵상 및 기도 집중', period: '3일', score: 10, itemId: 'qt', itemName: '말씀 묵상', date: getDateStr(3) }],
         pillarPeriod: 'all',
@@ -1098,8 +1196,13 @@
         baseLevel: 0,
         dailyTraining: {},
         sermon: { img: '', decision: '', applied: false, date: '' },
+        sermonLogs: [],
         qtLogs: [],
         evangelisms: [],
+        fellowshipLogs: [],
+        missionLogs: [],
+        serviceLogs: [],
+        charityLogs: [],
         prayers: [],
         intensiveLogs: [],
         pillarPeriod: 'all',
@@ -1118,8 +1221,15 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.checks)) {
             if (!parsed.sermon) parsed.sermon = { img: '', decision: '', applied: false, date: '' };
+            if (!Array.isArray(parsed.sermonLogs)) {
+              parsed.sermonLogs = (parsed.sermon && (parsed.sermon.img || parsed.sermon.decision)) ? [{ id: 'sm_migrated', ...parsed.sermon }] : [];
+            }
             if (!Array.isArray(parsed.qtLogs)) parsed.qtLogs = [];
             if (!Array.isArray(parsed.evangelisms)) parsed.evangelisms = [];
+            if (!Array.isArray(parsed.fellowshipLogs)) parsed.fellowshipLogs = [];
+            if (!Array.isArray(parsed.missionLogs)) parsed.missionLogs = [];
+            if (!Array.isArray(parsed.serviceLogs)) parsed.serviceLogs = [];
+            if (!Array.isArray(parsed.charityLogs)) parsed.charityLogs = [];
             if (!Array.isArray(parsed.prayers)) parsed.prayers = [];
             if (!Array.isArray(parsed.intensiveLogs)) parsed.intensiveLogs = [];
             if (!parsed.pillarPeriod) parsed.pillarPeriod = 'all';
@@ -1188,9 +1298,11 @@
           score -= missedTargets * 0.1;
         }
       });
-      // Sunday Sermon bonus: decision +20, applied +30
-      if (state.sermon && state.sermon.decision) score += 20;
-      if (state.sermon && state.sermon.applied) score += 30;
+      // Sunday Sermon bonus across all archived sermons: decision +20, applied +30 each
+      (state.sermonLogs || []).forEach(sm => {
+        if (sm.decision) score += 20;
+        if (sm.applied) score += 30;
+      });
       // QT bonus: decision +10, applied +20
       (state.qtLogs || []).forEach(q => {
         score += 10;
@@ -1206,6 +1318,10 @@
         score += getEvangelismScore(ev);
       });
       score += (state.fellowshipBonus || 0);
+      score += (state.fellowshipLogs || []).length * 10;
+      score += (state.missionLogs || []).length * 10;
+      score += (state.serviceLogs || []).length * 10;
+      score += (state.charityLogs || []).length * 10;
       score += (state.intensiveLogs || []).reduce((s, x) => s + (Number(x.score) || 0), 0);
       score -= (state.manualTrainingPenalty || 0);
       return Number(score.toFixed(1));
@@ -1298,7 +1414,8 @@
       document.getElementById('home-today-count').textContent = `${todayObeyed}건 순종 기록`;
       document.getElementById('home-today-training').textContent = todayTr;
 
-      const sm = state.sermon || {};
+      const smLogs = [...(state.sermonLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const sm = smLogs[0] || state.sermon || {};
       const smImgWrap = document.getElementById('home-sermon-img-wrap');
       const smImg = document.getElementById('home-sermon-img');
       const smDec = document.getElementById('home-sermon-decision');
@@ -1458,16 +1575,19 @@
         const isDaily = targets.includes(t.id);
         return `
           <div class="w-full rounded-2xl p-3.5 border transition flex items-center justify-between gap-2 ${done ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-white border-stone-200'}">
-            <button onclick="toggleTraining('${t.id}')" class="flex-1 text-left flex items-center gap-3">
+            <div onclick="toggleTraining('${t.id}')" class="flex-1 min-w-0 text-left flex items-center gap-3 cursor-pointer">
               <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${done ? 'bg-amber-600 text-white' : 'bg-stone-100 text-slate-500'}">
                 <i data-lucide="${t.icon}" class="w-5 h-5"></i>
               </div>
-              <div>
+              <div class="flex-1 min-w-0">
                 <div class="text-sm font-bold text-slate-900">${t.name}</div>
                 <div class="text-[11px] text-slate-500">${t.desc}</div>
-                ${t.linkUrl ? `<a href="${t.linkUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200 text-[10px] font-bold hover:bg-red-100">${t.linkUrl.includes('youtube.com') ? '유튜브 ' : '사랑의교회 '}${t.linkLabel}</a>` : ''}
+                ${(t.linkUrl || t.subPage) ? `<div class="flex flex-wrap gap-1 mt-1.5">
+                  ${t.linkUrl ? `<a href="${t.linkUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200 text-[10px] font-bold hover:bg-red-100">${t.linkUrl.includes('youtube.com') ? '유튜브 ' : '사랑의교회 '}${t.linkLabel}</a>` : ''}
+                  ${t.subPage ? `<button type="button" onclick="event.stopPropagation(); ${t.subPage}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200 text-[10px] font-bold hover:bg-red-100">${t.subLabel}</button>` : ''}
+                </div>` : ''}
               </div>
-            </button>
+            </div>
             <div class="flex items-center gap-2 shrink-0">
               <button onclick="toggleDailyTarget('${t.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${isDaily ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-100 text-slate-500 border-stone-200'}" title="매일 훈련 설정 토글">
                 ${isDaily ? '매일 ON' : '매일 OFF'}
@@ -1492,39 +1612,16 @@
 
       
       
-      // Sync Sermon form
-      const sm = state.sermon || {};
-      const smPrevWrap = document.getElementById('sermon-preview-wrap');
-      const smPrevImg = document.getElementById('sermon-preview-img');
-      const smDecInp = document.getElementById('sermon-decision-input');
-      const smAppChk = document.getElementById('sermon-applied-check');
-      if (smPrevWrap && smPrevImg) {
-        if (sm.img) { smPrevImg.src = sm.img; smPrevWrap.classList.remove('hidden'); }
-        else { smPrevWrap.classList.add('hidden'); }
-      }
-      if (smDecInp && !smDecInp.value && sm.decision) smDecInp.value = sm.decision;
-      if (smAppChk) smAppChk.checked = !!sm.applied;
+      // Sync Sermon & QT default dates and archive counts
+      const smDateEl = document.getElementById('sermon-date-input');
+      if (smDateEl && !smDateEl.value) smDateEl.value = getDateStr(0);
+      const qtDateEl = document.getElementById('qt-date-input');
+      if (qtDateEl && !qtDateEl.value) qtDateEl.value = getDateStr(0);
 
-      // Render QT List
-      const qtEl = document.getElementById('qt-list');
-      if (qtEl) {
-        const qts = state.qtLogs || [];
-        qtEl.innerHTML = qts.length === 0
-          ? '<p class="text-[11px] text-slate-400 text-center py-2">기록된 묵상 결단이 없습니다.</p>'
-          : qts.map(q => `
-            <div class="rounded-xl border p-2.5 ${q.applied ? 'bg-amber-50/70 border-amber-200' : 'bg-stone-50 border-stone-200'} flex items-start justify-between gap-2">
-              <div>
-                <div class="text-[10px] text-slate-400">${q.date} · +${10 + (q.applied ? 20 : 0)}점</div>
-                <p class="text-xs font-semibold text-slate-800 mt-0.5">${q.decision}</p>
-              </div>
-              <button onclick="toggleQtApplied('${q.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ${q.applied ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">
-                ${q.applied ? '✓ 적용됨(+20)' : '적용 체크'}
-              </button>
-            </div>
-          `).join('');
-      }
 
       // Render Evangelism Tae-sin-ja List
+      const evB = document.getElementById('evangelism-total-badge');
+      if (evB) evB.textContent = `${(state.evangelisms || []).length}명`;
       const evEl = document.getElementById('evangelism-list');
       if (evEl) {
         const evs = state.evangelisms || [];
@@ -1608,6 +1705,7 @@
       }
 
       const ctx = document.getElementById('trainingFreqChart').getContext('2d');
+      if (window.lucide) window.lucide.createIcons();
       if (charts.training) charts.training.destroy();
       charts.training = new Chart(ctx, {
         type: 'bar',
@@ -1732,14 +1830,19 @@
           if (done) rawPts += getTrainingPts(t.id);
           else if (d < today && isDaily) rawPts -= 0.1;
         });
-        if (t.id === 'worship' && state.sermon) {
-          if (state.sermon.decision) rawPts += 20;
-          if (state.sermon.applied) rawPts += 30;
+        if (t.id === 'worship') {
+          (state.sermonLogs || []).forEach(sm => {
+            if (sm.decision) rawPts += 20;
+            if (sm.applied) rawPts += 30;
+          });
         }
         if (t.id === 'qt') (state.qtLogs || []).forEach(q => { rawPts += 10 + (q.applied ? 20 : 0); });
         if (t.id === 'prayer') (state.prayers || []).forEach(p => { rawPts += 10 + (p.answered ? 100 : 0); });
         if (t.id === 'evangelism') (state.evangelisms || []).forEach(ev => { rawPts += getEvangelismScore(ev); });
-        if (t.id === 'fellowship') rawPts += (state.fellowshipBonus || 0);
+        if (t.id === 'fellowship') rawPts += (state.fellowshipBonus || 0) + ((state.fellowshipLogs || []).length * 10);
+        if (t.id === 'mission') rawPts += (state.missionLogs || []).length * 10;
+        if (t.id === 'service') rawPts += (state.serviceLogs || []).length * 10;
+        if (t.id === 'charity') rawPts += (state.charityLogs || []).length * 10;
         (state.intensiveLogs || []).filter(il => il.itemId === t.id && (tPeriod === 'all' || il.date >= tCutoff)).forEach(il => {
           rawPts += (Number(il.score) || 0);
         });
@@ -1930,6 +2033,7 @@
       });
       if (tabName === 'research') renderResearchTab();
       if (tabName === 'training') renderTrainingTab();
+      if (window.lucide) window.lucide.createIcons();
       if (tabName === 'home') renderHeaderAndHome();
     }
 
@@ -2794,17 +2898,320 @@
     document.getElementById('btn-save-sermon').addEventListener('click', () => {
       const decision = document.getElementById('sermon-decision-input').value.trim();
       const applied = document.getElementById('sermon-applied-check').checked;
-      const img = pendingSermonImg || (state.sermon && state.sermon.img) || '';
+      const dateVal = document.getElementById('sermon-date-input').value || getDateStr(0);
+      const img = pendingSermonImg || '';
       if (!decision && !img) {
         showToast('주일설교 이미지나 결단 내용을 입력해 주세요.');
         return;
       }
-      state.sermon = { img, decision, applied, date: getDateStr(0) };
+      if (!Array.isArray(state.sermonLogs)) state.sermonLogs = [];
+      const newEntry = { id: `sm_${Date.now()}`, img, decision, applied, date: dateVal };
+      state.sermonLogs.unshift(newEntry);
+      state.sermon = newEntry;
       saveState();
+      pendingSermonImg = '';
+      document.getElementById('sermon-decision-input').value = '';
+      document.getElementById('sermon-applied-check').checked = false;
+      document.getElementById('sermon-preview-wrap').classList.add('hidden');
       renderAll();
       const pts = (decision ? 20 : 0) + (applied ? 30 : 0);
-      showToast(`주일설교 기록 완료! (+${pts}점 반영, 홈 화면에 적용됨)`);
+      renderSermonArchive();
+      showToast(`${dateVal} 주일설교가 저장되었습니다! (+${pts}점)`);
     });
+
+    
+    
+    
+    let activeActivityType = 'mission';
+    const ACTIVITY_META = {
+      mission: { key: 'missionLogs', title: '선교 기록 & 보관함', label: '선교' },
+      service: { key: 'serviceLogs', title: '봉사 기록 & 보관함', label: '봉사' },
+      charity: { key: 'charityLogs', title: '구제 나눔 기록 & 보관함', label: '구제' }
+    };
+
+    window.openActivityPage = function(type) {
+      activeActivityType = type;
+      const meta = ACTIVITY_META[type];
+      document.getElementById('activity-page-title').textContent = meta.title;
+      renderActivityList();
+      const m = document.getElementById('activity-page-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('activity-page-close').addEventListener('click', () => {
+      const m = document.getElementById('activity-page-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    function renderActivityList() {
+      const meta = ACTIVITY_META[activeActivityType];
+      const logs = state[meta.key] || [];
+      document.getElementById('activity-total-badge').textContent = `${logs.length}건 (+${logs.length * 10}점)`;
+      const el = document.getElementById('activity-list');
+      el.innerHTML = logs.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-8">아직 기록된 ${meta.label} 내역이 없습니다.</p>`
+        : logs.map(a => `
+          <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <span class="font-bold px-2 py-0.5 rounded bg-red-50 text-[#991B1B] border border-red-200">🕒 ${a.time || a.date}</span>
+                ${a.place ? `<span class="font-semibold px-2 py-0.5 rounded bg-stone-100 text-slate-700">📍 ${a.place}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-bold text-amber-700">+10점</span>
+                <button onclick="deleteActivityLog('${a.id}')" class="text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
+              </div>
+            </div>
+            <div class="text-xs font-bold text-slate-900">대상/만난 이들: ${a.people}</div>
+            ${a.content ? `<p class="text-xs text-slate-600 leading-relaxed">${a.content}</p>` : ''}
+          </div>
+        `).join('');
+    }
+
+    window.deleteActivityLog = function(id) {
+      const meta = ACTIVITY_META[activeActivityType];
+      state[meta.key] = (state[meta.key] || []).filter(x => x.id !== id);
+      saveState();
+      renderActivityList();
+      renderAll();
+      showToast(`${meta.label} 기록이 삭제되었습니다.`);
+    };
+
+    document.getElementById('btn-add-activity').addEventListener('click', () => {
+      const meta = ACTIVITY_META[activeActivityType];
+      const time = document.getElementById('act-time').value.trim();
+      const place = document.getElementById('act-place').value.trim();
+      const people = document.getElementById('act-people').value.trim();
+      const content = document.getElementById('act-content').value.trim();
+      if (!people && !content) {
+        showToast('대상이나 나눈 내용을 입력해 주세요.');
+        return;
+      }
+      if (!Array.isArray(state[meta.key])) state[meta.key] = [];
+      state[meta.key].unshift({
+        id: `${activeActivityType}_${Date.now()}`,
+        time: time || getDateStr(0),
+        place,
+        people: people || '이웃과 함께',
+        content,
+        date: getDateStr(0)
+      });
+      saveState();
+      document.getElementById('act-time').value = '';
+      document.getElementById('act-place').value = '';
+      document.getElementById('act-people').value = '';
+      document.getElementById('act-content').value = '';
+      renderActivityList();
+      renderAll();
+      showToast(`${meta.label} 기록 완료! (+10점)`);
+    });
+
+    window.openFellowshipPage = function() {
+      renderFellowshipList();
+      const m = document.getElementById('fellowship-page-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('fellowship-page-close').addEventListener('click', () => {
+      const m = document.getElementById('fellowship-page-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    function renderFellowshipList() {
+      const logs = state.fellowshipLogs || [];
+      const badge = document.getElementById('fellowship-total-badge');
+      if (badge) badge.textContent = `${logs.length}건 (+${logs.length * 10}점)`;
+      const el = document.getElementById('fellowship-list');
+      if (!el) return;
+      el.innerHTML = logs.length === 0
+        ? '<p class="text-xs text-slate-400 text-center py-8">아직 기록된 교제 나눔이 없습니다.</p>'
+        : logs.map(f => `
+          <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <span class="font-bold px-2 py-0.5 rounded bg-red-50 text-[#991B1B] border border-red-200">🕒 ${f.time || f.date}</span>
+                ${f.place ? `<span class="font-semibold px-2 py-0.5 rounded bg-stone-100 text-slate-700">📍 ${f.place}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-bold text-amber-700">+10점</span>
+                <button onclick="deleteFellowshipLog('${f.id}')" class="text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
+              </div>
+            </div>
+            <div class="text-xs font-bold text-slate-900">만난 이들: ${f.people}</div>
+            ${f.content ? `<p class="text-xs text-slate-600 leading-relaxed">${f.content}</p>` : ''}
+          </div>
+        `).join('');
+    }
+
+    window.deleteFellowshipLog = function(id) {
+      state.fellowshipLogs = (state.fellowshipLogs || []).filter(x => x.id !== id);
+      saveState();
+      renderFellowshipList();
+      renderAll();
+      showToast('교제 기록이 삭제되었습니다.');
+    };
+
+    document.getElementById('btn-add-fellowship').addEventListener('click', () => {
+      const time = document.getElementById('fl-time').value.trim();
+      const place = document.getElementById('fl-place').value.trim();
+      const people = document.getElementById('fl-people').value.trim();
+      const content = document.getElementById('fl-content').value.trim();
+      if (!people && !content) {
+        showToast('만난 이들이나 나눈 내용을 입력해 주세요.');
+        return;
+      }
+      if (!Array.isArray(state.fellowshipLogs)) state.fellowshipLogs = [];
+      state.fellowshipLogs.unshift({
+        id: `fl_${Date.now()}`,
+        time: time || getDateStr(0),
+        place,
+        people: people || '지체들과 함께',
+        content,
+        date: getDateStr(0)
+      });
+      saveState();
+      document.getElementById('fl-time').value = '';
+      document.getElementById('fl-place').value = '';
+      document.getElementById('fl-people').value = '';
+      document.getElementById('fl-content').value = '';
+      renderFellowshipList();
+      renderAll();
+      showToast('교제 나눔이 기록되었습니다! (+10점)');
+    });
+
+    window.openPrayerPage = function() {
+      renderTrainingTab();
+      const m = document.getElementById('prayer-page-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    document.getElementById('prayer-page-close').addEventListener('click', () => {
+      const m = document.getElementById('prayer-page-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    window.openEvangelismPage = function() {
+      renderTrainingTab();
+      const evBadge = document.getElementById('evangelism-total-badge');
+      if (evBadge) evBadge.textContent = `${(state.evangelisms || []).length}명`;
+      const m = document.getElementById('evangelism-page-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    document.getElementById('evangelism-page-close').addEventListener('click', () => {
+      const m = document.getElementById('evangelism-page-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    window.openSermonArchive = function() {
+      renderSermonArchive();
+      const m = document.getElementById('sermon-archive-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('sermon-archive-close').addEventListener('click', () => {
+      const m = document.getElementById('sermon-archive-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    function renderSermonArchive() {
+      const logs = [...(state.sermonLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('sermon-archive-total').textContent = `${logs.length}건`;
+      const body = document.getElementById('sermon-archive-body');
+      body.innerHTML = logs.length === 0
+        ? '<p class="text-xs text-slate-400 text-center py-12">아직 보관된 주일설교가 없습니다.</p>'
+        : logs.map(sm => `
+          <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
+            ${sm.img ? `<img src="${sm.img}" alt="설교 이미지" class="w-full h-auto max-h-[520px] object-contain mx-auto bg-stone-50 border-b border-stone-100" />` : ''}
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#991B1B]">📅 ${sm.date || '날짜 미지정'}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleSermonApplied('${sm.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${sm.applied ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">
+                    ${sm.applied ? '✓ 적용 완료 (+30)' : '적용 체크'}
+                  </button>
+                  <button onclick="deleteSermonLog('${sm.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-400 hover:text-[#991B1B] border border-stone-200">삭제</button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-800 leading-relaxed">${sm.decision || '(결단 내용 없음)'}</p>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    window.toggleSermonApplied = function(id) {
+      const sm = (state.sermonLogs || []).find(x => x.id === id);
+      if (!sm) return;
+      sm.applied = !sm.applied;
+      saveState();
+      renderSermonArchive();
+      renderAll();
+      showToast(sm.applied ? '설교 적용 완료! (+30점)' : '적용 체크가 해제되었습니다.');
+    };
+
+    window.deleteSermonLog = function(id) {
+      state.sermonLogs = (state.sermonLogs || []).filter(x => x.id !== id);
+      saveState();
+      renderSermonArchive();
+      renderAll();
+      showToast('보관된 설교 기록이 삭제되었습니다.');
+    };
+
+    window.openQtArchive = function() {
+      renderQtArchive();
+      const m = document.getElementById('qt-archive-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('qt-archive-close').addEventListener('click', () => {
+      const m = document.getElementById('qt-archive-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    function renderQtArchive() {
+      const logs = [...(state.qtLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('qt-archive-total').textContent = `${logs.length}건`;
+      const body = document.getElementById('qt-archive-body');
+      body.innerHTML = logs.length === 0
+        ? '<p class="text-xs text-slate-400 text-center py-12">아직 보관된 묵상 기록이 없습니다.</p>'
+        : logs.map(q => `
+          <div class="rounded-2xl bg-white border ${q.applied ? 'border-amber-300' : 'border-stone-200'} p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-800">📅 ${q.date} · +${10 + (q.applied ? 20 : 0)}점</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleQtAppliedArchive('${q.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${q.applied ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">
+                  ${q.applied ? '✓ 적용됨 (+20)' : '적용 체크'}
+                </button>
+                <button onclick="deleteQtLog('${q.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-400 hover:text-[#991B1B] border border-stone-200">삭제</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-800 leading-relaxed">${q.decision}</p>
+          </div>
+        `).join('');
+    }
+
+    window.toggleQtAppliedArchive = function(id) {
+      toggleQtApplied(id);
+      renderQtArchive();
+    };
+
+    window.deleteQtLog = function(id) {
+      state.qtLogs = (state.qtLogs || []).filter(x => x.id !== id);
+      saveState();
+      renderQtArchive();
+      renderAll();
+      showToast('묵상 기록이 삭제되었습니다.');
+    };
 
     window.toggleQtApplied = function(id) {
       const q = (state.qtLogs || []).find(x => x.id === id);
@@ -2820,11 +3227,13 @@
       const applied = document.getElementById('qt-applied-check').checked;
       if (!decision) { showToast('묵상 결단 내용을 입력해 주세요.'); return; }
       if (!Array.isArray(state.qtLogs)) state.qtLogs = [];
-      state.qtLogs.unshift({ id: `qt_${Date.now()}`, decision, applied, date: getDateStr(0) });
+      const qtDate = document.getElementById('qt-date-input').value || getDateStr(0);
+      state.qtLogs.unshift({ id: `qt_${Date.now()}`, decision, applied, date: qtDate });
       saveState();
       document.getElementById('qt-decision-input').value = '';
       document.getElementById('qt-applied-check').checked = false;
       renderAll();
+      renderQtArchive();
       showToast(`묵상 기록 완료! (+${10 + (applied ? 20 : 0)}점)`);
     });
 
