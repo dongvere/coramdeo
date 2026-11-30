@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coram Deo — 예수님 말씀 기반 제자도 트래커</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      background-color: #EFECE6;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+    .red-letter {
+      color: #991B1B;
+    }
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #FAF8F5;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+      position: relative;
+      padding-bottom: 84px;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell flex flex-col">
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#991B1B] text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="cross" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base font-bold tracking-tight text-slate-900">Coram Deo</h1>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-50 text-[#991B1B] border border-red-200">Red Letter</span>
+          </div>
+          <p class="text-[11px] text-slate-500">하나님 앞에서 · 예수님처럼</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-auth" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-[11px] font-semibold text-slate-700 hover:bg-stone-50 flex items-center gap-1 shadow-xs">
+          <i data-lucide="user-circle" class="w-3.5 h-3.5 text-[#991B1B]"></i>
+          <span id="header-user-label">간편 가입</span>
+        </button>
+        <div class="text-right">
+          <div id="header-level-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+            <span>Lv.5 꾸준히 걷는 동행자</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-0.5 font-medium">총합 <span id="header-total-score" class="text-slate-900 font-bold">0</span> (실천 <span id="header-practice-score">0</span>+훈련 <span id="header-training-score" class="text-amber-700 font-bold">0</span>)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-panel active space-y-4">
+        <!-- 0. Sunday Sermon Hero Banner (주일설교 대표 대문 + 결단/적용) -->
+        <div id="home-sermon-card" class="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
+          <div id="home-sermon-img-wrap" class="hidden relative bg-stone-100">
+            <img id="home-sermon-img" src="" alt="주일설교 이미지" class="w-full h-44 object-cover" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-bold">주일예배 설교</span>
+          </div>
+          <div id="home-sermon-body" class="p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[#991B1B] flex items-center gap-1">
+                <i data-lucide="church" class="w-3.5 h-3.5"></i>
+                이번 주 주일설교 결단 & 적용
+              </span>
+              <span id="home-sermon-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slate-600">미작성</span>
+            </div>
+            <p id="home-sermon-decision" class="text-xs text-slate-700 leading-relaxed">훈련 > 예배에서 주일설교 이미지와 결단을 등록하면 이곳에 대표 대문으로 표시됩니다.</p>
+          </div>
+        </div>
+        <!-- 1. Top Hero: Today's Red Letter Verse (부각) -->
+        <div class="rounded-2xl bg-gradient-to-br from-white via-[#FAF8F5] to-red-50/50 border-2 border-[#991B1B]/25 p-5 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#991B1B] tracking-tight">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              오늘의 Red Letter (<span id="home-verse-date"></span>)
+            </span>
+            <button id="btn-next-verse" class="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-stone-100">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              다른 말씀
+            </button>
+          </div>
+          <blockquote id="home-verse-text" class="serif-kr text-[17px] leading-relaxed red-letter font-bold py-1"></blockquote>
+          <div class="flex items-center justify-between pt-1 border-t border-red-100">
+            <span id="home-verse-ref" class="text-xs font-bold text-slate-800"></span>
+            <span id="home-verse-worldview" class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-50 text-[#991B1B] border border-red-200 font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- 2. Today's Quick Summary Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>오늘 코람데오</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#991B1B]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1">
+              <span id="home-today-score" class="text-2xl font-bold text-slate-900">0</span>
+              <span class="text-xs text-slate-500">점</span>
+            </div>
+            <p id="home-today-count" class="text-[11px] text-slate-500 mt-0.5">0건 순종 기록</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>오늘 영적 훈련</span>
+              <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1">
+              <span id="home-today-training" class="text-2xl font-bold text-slate-900">0</span>
+              <span class="text-xs text-slate-500">/ 12개</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">체크 +1 / 미체크 -0.1점</p>
+          </div>
+        </div>
+
+        <!-- 3. Quick Action CTA -->
+        <div class="flex gap-2.5">
+          <button data-goto="check" class="flex-1 py-3 px-4 rounded-xl bg-[#991B1B] text-white text-sm font-semibold shadow-sm hover:bg-[#7F1D1D] transition flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            오늘의 삶 기록하기
+          </button>
+          <button data-goto="training" class="py-3 px-4 rounded-xl bg-white border border-stone-300 text-slate-800 text-sm font-semibold hover:bg-stone-50 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="list-checks" class="w-4 h-4"></i>
+            훈련
+          </button>
+        </div>
+
+        <!-- 4. Muted Journey Level Card (제자도 방향성 추이 위칸, 눈에 안 띄는 차분한 톤) -->
+        <div class="rounded-2xl bg-stone-100/80 border border-stone-200 text-slate-700 p-4 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] tracking-wider text-slate-500 font-semibold">성장 · 나의 여정</span>
+                <button onclick="openLevelGuideModal()" class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-stone-300 hover:bg-stone-50 text-slate-600 font-semibold transition">9단계 안내</button>
+              </div>
+              <h2 id="home-level-title" class="text-base font-bold text-slate-800 mt-1">Lv.2 길 앞에 선 여행자</h2>
+              <p id="home-level-desc" class="text-[11px] text-slate-500 mt-0.5 leading-relaxed"></p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-lg shrink-0" id="home-level-emoji">🚪</div>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-slate-500">다음 단계: <strong id="home-next-level" class="text-slate-700">-</strong></span>
+              <span class="font-semibold text-slate-600"><span id="home-progress-pct">0</span>%</span>
+            </div>
+            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+              <div id="home-progress-bar" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="home-points-left" class="text-[10px] text-slate-500 mt-1"></p>
+          </div>
+        </div>
+
+        <!-- 5. Score Direction Chart -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">제자도 방향성 추이</h3>
+              <p class="text-[11px] text-slate-500">최근 14일 누적 점수 흐름</p>
+            </div>
+            <span id="home-trend-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">상승 중</span>
+          </div>
+          <div class="relative h-44">
+            <canvas id="homeTrendChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CORAM DEO CHECK -->
+      <section id="tab-check" class="tab-panel space-y-4">
+        <!-- Smart Free-Text Coram Deo Analyzer -->
+        <div class="rounded-2xl bg-white border-2 border-[#991B1B]/25 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B] uppercase">AI 스타일 상황 자동 분석기</span>
+              <h2 class="text-sm font-bold text-slate-900">오늘 있었던 일을 자유롭게 적어보세요</h2>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-50 text-[#991B1B] font-semibold">십자가 영역 자동 매칭</span>
+          </div>
+
+          <textarea id="free-action-input" rows="2" placeholder="예: 동생에게 좀 짜증을 냄 / 직장에서 실수를 솔직히 인정함 / 원수를 위해 기도함" class="w-full rounded-xl border border-stone-300 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+
+          <!-- Quick example chips -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="fillExample('동생에게 좀 짜증을 냄')" class="text-[10px] px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700">예) 동생에게 좀 짜증을 냄</button>
+            <button type="button" onclick="fillExample('억울한 오해를 받았지만 참고 용서함')" class="text-[10px] px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700">예) 억울하지만 참고 용서함</button>
+            <button type="button" onclick="fillExample('아무도 안 보는데 거스름돈을 정직하게 돌려줌')" class="text-[10px] px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700">예) 거스름돈 정직히 돌려줌</button>
+          </div>
+
+          <button id="btn-analyze-action" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            기둥 · 죄악/열매 · 점수 자동 분석하기
+          </button>
+
+          <!-- Analysis Result Card -->
+          <div id="analysis-result-box" class="hidden rounded-xl bg-[#FAF8F5] border border-stone-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1">
+              <div class="flex items-center gap-1.5">
+                <span id="res-pillar-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900 text-white">4. 이웃</span>
+                <span id="res-trait-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-100 text-[#991B1B]">무자비 · 양선</span>
+              </div>
+              <span id="res-score-badge" class="text-xs font-black text-[#991B1B]">-10점</span>
+            </div>
+            <p id="res-reason" class="text-[11px] text-slate-700 leading-relaxed"></p>
+            <div class="rounded-lg bg-white border border-stone-200 p-2.5">
+              <p id="res-verse" class="serif-kr text-[11px] red-letter leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <select id="res-override-score" class="rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700">
+                <option value="10">순종 ★1 (+10점)</option>
+                <option value="20">순종 ★2 (+20점)</option>
+                <option value="35">순종 ★3 (+35점)</option>
+                <option value="55">순종 ★4 (+55점)</option>
+                <option value="80">순종 ★5 (+80점)</option>
+                <option value="-5">성찰 ★1 (-5점)</option>
+                <option value="-10">성찰 ★2 (-10점)</option>
+                <option value="-15">성찰 ★3 (-15점)</option>
+                <option value="-25">성찰 ★4 (-25점)</option>
+                <option value="-40">성찰 ★5 (-40점)</option>
+              </select>
+              <button id="btn-save-analyzed" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                기록하기
+              </button>
+              <button id="btn-save-and-share" class="py-2 px-3 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold transition">
+                기록+SNS공유
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="scenario-search" type="text" placeholder="상황 키워드 검색 (예: 직장, 돈, 부모, 용서, SNS, 거짓말...)" class="w-full rounded-xl bg-white border border-stone-200 pl-9 pr-16 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+          <span id="scenario-count-badge" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-500">100개</span>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="check-category-filters"></div>
+
+        <!-- Difficulty Filter -->
+        <div class="flex items-center justify-between bg-white rounded-xl border border-stone-200 px-3 py-2">
+          <span class="text-xs font-semibold text-slate-700">난이도 필터</span>
+          <div class="flex gap-1" id="check-difficulty-filters">
+            <button data-diff="all" class="diff-btn px-2 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white">전체</button>
+            <button data-diff="1" class="diff-btn px-2 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-600">★1</button>
+            <button data-diff="2" class="diff-btn px-2 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-600">★2</button>
+            <button data-diff="3" class="diff-btn px-2 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-600">★3</button>
+            <button data-diff="4" class="diff-btn px-2 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-600">★4</button>
+            <button data-diff="5" class="diff-btn px-2 py-1 rounded-md text-xs font-medium bg-stone-100 text-slate-600">★5</button>
+          </div>
+        </div>
+
+        <!-- Scenario Cards List -->
+        <div id="scenario-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 3: SPIRITUAL TRAINING -->
+      <section id="tab-training" class="tab-panel space-y-4">
+        <div class="rounded-2xl bg-slate-900 text-white p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-amber-300 font-semibold">훈련과 품성의 분별</span>
+              <h2 class="text-base font-bold mt-0.5">오늘의 12제자 영적 훈련</h2>
+            </div>
+            <div class="text-right">
+              <span id="training-today-count" class="text-2xl font-bold text-amber-300">0</span>
+              <span class="text-xs text-slate-300">/ 12</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            매일 체크 시 <strong>+1.0점</strong>, 하루 미체크 시 <strong>-0.1점</strong>이 적용됩니다(10일 누락 시 1일분 상쇄). 기본 훈련은 1점 단위, 코람데오 실천은 10~80점 단위로 차별화됩니다.
+          </p>
+        </div>
+
+        <div id="training-list" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Date Selector & Manual Penalty -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="training-date-picker" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-4 h-4 text-[#991B1B]"></i>
+              훈련 기록 날짜 선택
+            </label>
+            <input id="training-date-picker" type="date" class="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold text-slate-800" />
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+            <span class="text-[11px] text-slate-500">오늘/선택일 훈련을 소홀히 했나요?</span>
+            <button id="btn-manual-training-penalty" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[#991B1B] text-[11px] font-bold border border-red-200 transition">
+              스스로 감점 (-0.1점)
+            </button>
+          </div>
+          <p class="text-[10px] text-slate-400">
+            * 각 항목 우측의 <strong>[매일]</strong> 스위치를 켜둔 항목만 미체크 시 -0.1점 감점됩니다. (예: 헌금·선교 등은 끄기 가능)
+          </p>
+        </div>
+
+                <!-- 1. Sunday Sermon Card (예배 > 주일설교 이미지 + 결단 +20점 + 적용 +30점) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B] uppercase">예배 · 주일설교</span>
+              <h3 class="text-sm font-bold text-slate-900">주일설교 이미지 & 결단·적용</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-[#991B1B] bg-red-50 px-2 py-0.5 rounded-full border border-red-200">결단+20 · 적용+30</span>
+          </div>
+          <div class="space-y-2">
+            <label class="block rounded-xl border border-dashed border-stone-300 bg-stone-50 p-3 text-center cursor-pointer hover:bg-stone-100 transition">
+              <input id="sermon-img-input" type="file" accept="image/*" class="hidden" />
+              <span class="text-xs font-semibold text-slate-700">📷 주일설교 이미지 첨부하기 (홈 대표 대문 자동 반영)</span>
+            </label>
+            <div id="sermon-preview-wrap" class="hidden relative">
+              <img id="sermon-preview-img" src="" alt="설교 미리보기" class="w-full h-36 object-cover rounded-xl border border-stone-200" />
+            </div>
+            <textarea id="sermon-decision-input" rows="2" placeholder="이번 주 주일설교 결단 내용을 적어주세요 (+20점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="sermon-applied-check" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
+                삶에 적용 완료 (+30점)
+              </label>
+              <button id="btn-save-sermon" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">설교 결단 저장</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. QT Journal Card (묵상 > 결단 +10점 / 적용 +20점) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-amber-700 uppercase">말씀 묵상 (QT)</span>
+              <h3 class="text-sm font-bold text-slate-900">묵상 결단 & 적용 기록</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">결단+10 · 적용+20</span>
+          </div>
+          <div class="space-y-2">
+            <textarea id="qt-decision-input" rows="2" placeholder="오늘 큐티를 통해 결단한 내용을 적어주세요 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="qt-applied-check" type="checkbox" class="rounded border-stone-300 text-amber-600" />
+                오늘 적용 완료 (+20점)
+              </label>
+              <button id="btn-add-qt" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">묵상 기록</button>
+            </div>
+          </div>
+          <div id="qt-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 3. Evangelism Tae-sin-ja Card (전도 > 태신자 노력+10, 초청+50, 등록+100, 세례+1000) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B] uppercase">전도 · 영혼 구원</span>
+              <h3 class="text-sm font-bold text-slate-900">태신자 기록 & 단계별 열매</h3>
+            </div>
+            <span class="text-[10px] font-semibold text-slate-600 bg-stone-100 px-2 py-0.5 rounded-full">노력10·초청50·등록100·세례1000</span>
+          </div>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="ev-name" type="text" placeholder="태신자 성명" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+              <input id="ev-relation" type="text" placeholder="관계 (예: 직장동료, 친구)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+              <label class="flex items-center justify-between gap-1">
+                <span><input id="ev-chk-effort" type="checkbox" class="mr-1" />노력(+10)</span>
+                <input id="ev-date-effort" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+              </label>
+              <label class="flex items-center justify-between gap-1">
+                <span><input id="ev-chk-invite" type="checkbox" class="mr-1" />초청(+50)</span>
+                <input id="ev-date-invite" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+              </label>
+              <label class="flex items-center justify-between gap-1">
+                <span><input id="ev-chk-reg" type="checkbox" class="mr-1" />등록(+100)</span>
+                <input id="ev-date-reg" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+              </label>
+              <label class="flex items-center justify-between gap-1">
+                <span><input id="ev-chk-baptism" type="checkbox" class="mr-1" />세례(+1000)</span>
+                <input id="ev-date-baptism" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
+              </label>
+            </div>
+            <button id="btn-add-evangelism" class="w-full py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">태신자 등록하기</button>
+          </div>
+          <div id="evangelism-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Prayer Journal Section (기도 직접 작성·누적·성취 체크) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B] uppercase">기도 노트 (작성+10 · 응답+100)</span>
+              <h3 class="text-sm font-bold text-slate-900">기도 제목 작성 및 응답 누적</h3>
+            </div>
+            <span id="prayer-stats-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">0건 중 0건 응답</span>
+          </div>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="prayer-title" type="text" placeholder="기도 제목" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+              <input id="prayer-target" type="text" placeholder="중보대상자 (예: 본인, 가족)" class="rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            </div>
+            <textarea id="prayer-content" rows="2" placeholder="구체적인 기도 내용을 적어보세요..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="prayer-answered" type="checkbox" class="rounded border-stone-300 text-[#991B1B] focus:ring-[#991B1B]" />
+                성취(응답) 완료
+              </label>
+              <button id="btn-add-prayer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">기도 기록하기</button>
+            </div>
+          </div>
+          <div id="prayer-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Intensive Training Custom Input Section -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B] uppercase">특별 영적 훈련</span>
+              <h3 class="text-sm font-bold text-slate-900">집중 훈련</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">12제자 항목 연동</span>
+          </div>
+          <div class="space-y-2">
+            <input id="int-title" type="text" placeholder="제목 (예: 태국 치앙마이 단기선교, 겨울 수련회)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            <input id="int-content" type="text" placeholder="내용 (예: 현지 교회 섬김 및 복음 전도)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            <div class="grid grid-cols-3 gap-1.5">
+              <input id="int-date" type="date" title="훈련일" class="rounded-xl border border-stone-300 px-2 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+              <input id="int-period" type="text" placeholder="기간 (2박3일)" class="rounded-xl border border-stone-300 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+              <input id="int-score" type="number" min="1" max="500" value="10" placeholder="점수" class="rounded-xl border border-stone-300 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            </div>
+            <div class="flex gap-2">
+              <select id="int-category" class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800">
+                <option value="worship">연동 항목: 예배</option>
+                <option value="praise">연동 항목: 찬송·암송</option>
+                <option value="bible">연동 항목: 성경 읽기</option>
+                <option value="qt">연동 항목: 말씀 묵상</option>
+                <option value="prayer">연동 항목: 기도</option>
+                <option value="service">연동 항목: 봉사</option>
+                <option value="charity">연동 항목: 구제</option>
+                <option value="offering">연동 항목: 헌금</option>
+                <option value="evangelism">연동 항목: 전도</option>
+                <option value="mission" selected>연동 항목: 선교</option>
+                <option value="fellowship">연동 항목: 교제</option>
+                <option value="discipleship">연동 항목: 양육</option>
+              </select>
+              <button id="btn-cancel-intensive" class="hidden px-3 py-2 rounded-xl border border-stone-300 text-slate-600 text-xs font-semibold">취소</button>
+              <button id="btn-add-intensive" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">등록</button>
+            </div>
+          </div>
+          <div id="intensive-training-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- Weekly Training Bar Chart -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">최근 14일 영적 훈련 일수</h3>
+          <p class="text-[11px] text-slate-500 mb-2">항목별 실천 빈도</p>
+          <div class="relative h-52">
+            <canvas id="trainingFreqChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RESEARCH & WEAKNESS -->
+      <section id="tab-research" class="tab-panel space-y-4">
+        <!-- 4-Pillar Weakness Diagnosis (4각형 레이더) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="target" class="w-4 h-4 text-[#991B1B]"></i>
+              십자가 영역 취약점 진단
+            </h2>
+            <span id="weakness-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-[#991B1B]">분석 중</span>
+          </div>
+          <div class="flex gap-1 mb-2" id="pillar-period-btns">
+            <button data-period="all" class="p-period-btn flex-1 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white">전체(레벨)</button>
+            <button data-period="week" class="p-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">주간(7일)</button>
+            <button data-period="month" class="p-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">월간(30일)</button>
+            <button data-period="year" class="p-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">연간(1년)</button>
+          </div>
+          <div class="relative h-60">
+            <!-- Faint Cross Watermark behind 4-sided Radar -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <svg viewBox="0 0 140 140" class="w-40 h-40 text-[#991B1B] opacity-[0.09]" fill="currentColor" aria-hidden="true">
+                <rect x="62" y="10" width="16" height="120" rx="4"></rect>
+                <rect x="10" y="62" width="120" height="16" rx="4"></rect>
+              </svg>
+            </div>
+            <canvas id="categoryRadarChart" class="relative z-10"></canvas>
+          </div>
+          <div id="weakness-training-card" class="mt-3 rounded-xl bg-red-50/70 border border-red-200 p-3.5"></div>
+        </div>
+
+        <!-- 12-Training Radar Chart (12각형 레이더) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="radar" class="w-4 h-4 text-amber-700"></i>
+              12제자 훈련 점수 (12각형 분석)
+            </h2>
+            <span id="training-weakness-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">분석 중</span>
+          </div>
+          <div class="flex gap-1 mb-2" id="training-period-btns">
+            <button data-period="all" class="t-period-btn flex-1 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white">전체(레벨)</button>
+            <button data-period="week" class="t-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">주간(7일)</button>
+            <button data-period="month" class="t-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">월간(30일)</button>
+            <button data-period="year" class="t-period-btn flex-1 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-slate-600">연간(1년)</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mb-2">기간별 12제자 영적 훈련 점수를 12각형으로 비교해 취약 훈련을 찾습니다.</p>
+          <div class="relative h-64">
+            <canvas id="trainingRadarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Correlation Research: Training vs Discipleship -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="flask-conical" class="w-4 h-4 text-amber-700"></i>
+              훈련 ↔ 참 제자도 상관관계 분석
+            </h2>
+            <span id="corr-r-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">r = 0.00</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mb-3">
+            일별 영적 훈련량(X축)과 실제 삶의 코람데오 순종 점수(Y축) 간의 피어슨 상관계수 분석
+          </p>
+
+          <div class="relative h-56">
+            <canvas id="correlationChart"></canvas>
+          </div>
+
+          <div id="correlation-insight" class="mt-3 rounded-xl bg-stone-50 border border-stone-200 p-3 text-xs text-slate-700 leading-relaxed"></div>
+
+          <!-- Per-training impact breakdown -->
+          <div class="mt-3 pt-3 border-t border-stone-200">
+            <h3 class="text-xs font-bold text-slate-800 mb-2">훈련별 고난이도(★3+) 순종률 비교</h3>
+            <div id="training-impact-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LEVELS & HISTORY -->
+      <section id="tab-levels" class="tab-panel space-y-4">
+        <!-- My Journey Summary & Guide Trigger -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold text-[#991B1B]">성장 · 나의 여정</span>
+              <h2 id="journey-current-title" class="text-base font-bold text-slate-900">Lv.1 방황하는 나그네</h2>
+            </div>
+            <button onclick="openLevelGuideModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 flex items-center gap-1">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              9단계 안내
+            </button>
+          </div>
+          <p id="journey-next-goal" class="text-xs text-slate-600"></p>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-800">내 시작 단계 직접 선택</div>
+              <div class="text-[10px] text-slate-500">현재 신앙 연차와 성숙도에 맞춰 시작 레벨을 설정하세요</div>
+            </div>
+            <select id="start-level-select" class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+              <option value="0">자동 (누적 점수 기준)</option>
+              <option value="1">Lv.1 방황하는 나그네 (0점~)</option>
+              <option value="2">Lv.2 길 앞에 선 여행자 (500점~)</option>
+              <option value="3">Lv.3 여정을 동경하는 구도자 (2,000점~)</option>
+              <option value="4">Lv.4 첫 발을 뗀 순례자 (5,000점~)</option>
+              <option value="5">Lv.5 꾸준히 걷는 동행자 (15,000점~)</option>
+              <option value="6">Lv.6 흔들리지 않는 제자 (30,000점~)</option>
+              <option value="7">Lv.7 깊이 뿌리내린 청지기 (50,000점~)</option>
+              <option value="8">Lv.8 빛을 비추는 본보기 (100,000점~)</option>
+              <option value="9">Lv.9 주님 닮은 참 제자 (150,000점~)</option>
+            </select>
+          </div>
+          <div id="levels-roadmap" class="space-y-2"></div>
+        </div>
+
+        <!-- Friends & Fellowship Score -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-[#991B1B]"></i>
+                믿음의 동행 & 교제 점수
+              </h3>
+              <p class="text-[11px] text-slate-500">공유한 성찰에 동행이 좋아요를 누를 때마다 교제 점수 <strong>+1점</strong></p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">교제 +<span id="fellowship-bonus-score">0.0</span>점</span>
+          </div>
+
+          <!-- Friend Search -->
+          <div class="flex gap-1.5">
+            <input id="friend-search-input" type="text" placeholder="동행 닉네임 검색 (예: 바울, 루디아, 디모데...)" class="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+            <button id="btn-search-friend" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">찾기</button>
+          </div>
+          <div id="friend-search-results" class="space-y-1.5"></div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-600 mb-1.5">내 믿음의 동행 (<span id="friends-count">0</span>명)</div>
+            <div id="my-friends-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Shared SNS Feed -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">SNS 공유 · 교제 피드</h3>
+            <span class="text-[11px] text-slate-500">동행 좋아요 시 +1점</span>
+          </div>
+          <div id="shared-feed-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Recent History Log -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">최근 코람데오 기록</h3>
+            <span id="history-total-count" class="text-xs text-slate-500">0건</span>
+          </div>
+          <div id="history-log-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+          <h3 class="text-xs font-bold text-slate-700">데이터 관리</h3>
+          <div class="flex gap-2">
+            <button id="btn-reset-zero" class="flex-1 py-2 px-3 rounded-xl border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-50">
+              0점부터 새로 시작
+            </button>
+            <button id="btn-restore-sample" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+              14일 샘플 데이터 복원
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-1.5 flex justify-around items-center z-40">
+      <button data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-[#991B1B]">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">홈</span>
+      </button>
+      <button data-tab="check" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-400">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">삶</span>
+      </button>
+      <button data-tab="training" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-400">
+        <i data-lucide="book-heart" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">훈련</span>
+      </button>
+      <button data-tab="research" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-400">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">분석</span>
+      </button>
+      <button data-tab="levels" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-400">
+        <i data-lucide="trophy" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">나의 여정</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reflection Modal -->
+  <div id="reflection-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold text-slate-900">코람데오 기록</h3>
+        <button id="modal-close" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="modal-subtitle" class="text-xs text-slate-600 leading-relaxed"></p>
+      <textarea id="modal-note" rows="3" placeholder="그 순간의 마음과 예수님께 드린 기도를 짧게 적어보세요 (선택)" class="w-full rounded-xl border border-stone-300 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
+      <div class="flex gap-2 pt-1">
+        <button id="modal-cancel" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-slate-700">취소</button>
+        <button id="modal-confirm" class="flex-1 py-2.5 rounded-xl bg-[#991B1B] text-white text-xs font-semibold">기록 저장</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Social Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">간편 가입 및 계정 연동</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">계정별로 코람데오 히스토리를 안전하게 추적합니다.</p>
+        </div>
+        <button id="auth-modal-close" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="auth-current-box" class="hidden rounded-xl bg-stone-50 border border-stone-200 p-3 flex items-center justify-between">
+        <div>
+          <div id="auth-current-provider" class="text-[10px] font-bold uppercase text-[#991B1B]"></div>
+          <div id="auth-current-name" class="text-sm font-bold text-slate-900"></div>
+        </div>
+        <button id="btn-logout" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-white">로그아웃</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">제자 닉네임 (선택)</label>
+        <input id="auth-nickname" type="text" placeholder="예: 베드로, 마리아 (미입력 시 기본 이름 사용)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="loginWithProvider('kakao')" class="w-full py-2.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] text-xs font-bold flex items-center justify-center gap-2 transition">
+          <span>💬</span> 카카오톡으로 3초 시작하기
+        </button>
+        <button onclick="loginWithProvider('naver')" class="w-full py-2.5 px-4 rounded-xl bg-[#03C75A] hover:bg-[#02B351] text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <span class="font-black">N</span> 네이버로 간편 시작하기
+        </button>
+        <button onclick="loginWithProvider('google')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-stone-50 text-slate-800 border border-stone-300 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <span class="text-blue-600 font-black">G</span> Google 계정으로 계속하기
+        </button>
+      </div>
+      <!-- Real Cloud Email Auth (when Supabase is configured) -->
+      <div class="pt-2 border-t border-stone-200 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-slate-800">이메일 가입 / 로그인 (폰·패드·PC 동기화)</span>
+          <span id="cloud-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-slate-500 font-semibold">로컬 모드</span>
+        </div>
+        <input id="auth-email" type="email" placeholder="이메일 주소" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        <input id="auth-password" type="password" placeholder="비밀번호 (6자 이상)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
+        <div class="flex gap-2">
+          <button id="btn-email-login" class="flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">로그인</button>
+          <button id="btn-email-signup" class="flex-1 py-2 rounded-xl bg-[#991B1B] text-white text-xs font-bold">회원가입</button>
+        </div>
+      </div>
+
+      <!-- Cloud DB Settings Accordion -->
+      <details class="pt-1 text-xs">
+        <summary class="cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-800">⚙️ Supabase 클라우드 DB 연결 설정</summary>
+        <div class="mt-2 space-y-1.5 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+          <input id="sb-url-input" type="text" placeholder="Project URL (https://xxxx.supabase.co)" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-[11px]" />
+          <input id="sb-key-input" type="text" placeholder="anon public key" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-[11px]" />
+          <button id="btn-save-sb-config" class="w-full py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-bold">클라우드 연결 저장</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+    <!-- 9-Level Guide Modal -->
+  <div id="level-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl space-y-3 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">신앙의 여정 9단계 안내</h3>
+          <p class="text-[11px] text-slate-500">각 단계별 목표 점수 및 영적 상태</p>
+        </div>
+        <button id="level-guide-close" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="level-guide-body" class="overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- SNS Share Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">SNS에 코람데오 성찰 공유</h3>
+        <button id="share-modal-close" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="share-preview-box" class="rounded-xl bg-[#FAF8F5] border border-stone-200 p-3 text-xs text-slate-700 leading-relaxed"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="executeShare('kakao')" class="py-2.5 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-bold">카카오톡 공유</button>
+        <button onclick="executeShare('insta')" class="py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-bold">인스타그램 공유</button>
+        <button onclick="executeShare('band')" class="py-2.5 rounded-xl bg-[#03C75A] text-white text-xs font-bold">네이버 밴드/블로그</button>
+        <button onclick="executeShare('link')" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">초대 링크 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg transition-all"></div>
+
+  <script>
+    // --- 1. CORE DATA: LEVELS, VERSES, SCENARIOS, TRAININGS ---
+    const LEVELS = [
+      { level: 1, name: '방황하는 나그네', min: 0, max: 499, period: '입문 전', emoji: '🧭', desc: '세상의 분주함 속에서 아직 주님과 함께 걷는 여정을 부담스러워하며 머뭇거리는 단계입니다.' },
+      { level: 2, name: '길 앞에 선 여행자', min: 500, max: 1999, period: '초기 탐색 (1~3개월)', emoji: '🚪', desc: '예수님의 이름을 알지만 아직 실제 삶의 현장에서 말씀의 길로 첫 발걸음을 깊게 내딛기 전 단계입니다.' },
+      { level: 3, name: '여정을 동경하는 구도자', min: 2000, max: 4999, period: '기초 다짐 (~1년)', emoji: '👀', desc: '예수님의 가르침과 참 제자의 삶을 사모하며 본격적인 순종을 결단해 가는 단계입니다.' },
+      { level: 4, name: '첫 발을 뗀 순례자', min: 5000, max: 14999, period: '1~3년차', emoji: '🌱', desc: '코람데오를 의식하며 작은 일상에서부터 말씀의 여정을 본격적으로 걷기 시작한 단계입니다.' },
+      { level: 5, name: '꾸준히 걷는 동행자', min: 15000, max: 29999, period: '3~6년차', emoji: '🚶', desc: '매순간 주님과 발맞추며 삶의 여러 영역에서 기쁨으로 제자의 길을 걸어가는 단계입니다.' },
+      { level: 6, name: '흔들리지 않는 제자', min: 30000, max: 49999, period: '6~10년차', emoji: '🛡️', desc: '약 10년의 여정 끝에 어려운 갈등과 손해 앞에서도 천국 가치를 선택하며 나아가는 단계입니다.' },
+      { level: 7, name: '깊이 뿌리내린 청지기', min: 50000, max: 99999, period: '10~20년차 (+10년)', emoji: '🌳', desc: '오랜 훈련이 품성으로 이어져, 고난이도 상황에서도 흔들림 없이 그리스도를 닮아가는 단계입니다.' },
+      { level: 8, name: '빛을 비추는 본보기', min: 100000, max: 149999, period: '20~30년차 (+10년)', emoji: '🕯️', desc: '세상과 공동체 속에서 하나님 나라의 통치를 드러내며 다른 순례자들의 길잡이가 되는 단계입니다.' },
+      { level: 9, name: '주님 닮은 참 제자', min: 150000, max: 9999999, period: '30~40년차+ (평생 여정)', emoji: '👑', desc: '수십 년의 순종 끝에 죽기까지 순종하신 예수님을 본받아 하나님 나라를 살아내는 여정의 절정입니다.' }
+    ];
+
+    const DIFFICULTY_POINTS = { 1: 10, 2: 20, 3: 35, 4: 55, 5: 80 };
+    const DIFFICULTY_PENALTIES = { 1: -5, 2: -10, 3: -15, 4: -25, 5: -40 };
+    const TRAINING_POINT_PER_ITEM = 1;
+
+    const CATEGORIES = [
+      { id: 'all', name: '전체' },
+      { id: 'up', name: '1. 하나님' },
+      { id: 'front', name: '2. 사명' },
+      { id: 'in', name: '3. 마음' },
+      { id: 'side', name: '4. 이웃' }
+    ];
+
+    const VERSES = [
+      { text: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라의 우선순위' },
+      { text: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 백성의 사랑' },
+      { text: '“새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라”', ref: '요한복음 13:34', worldview: '제자의 표지' },
+      { text: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라”', ref: '마가복음 10:45', worldview: '하나님 나라의 리더십' },
+      { text: '“그러므로 깨어 있으라 어느 날에 너희 주가 임할는지 너희가 알지 못함이니라”', ref: '마태복음 24:42', worldview: '재림과 종말론적 깨어있음' },
+      { text: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라”', ref: '요한복음 14:27', worldview: '주권 신뢰와 샬롬' },
+      { text: '“마음이 청결한 자는 복이 있나니 그들이 하나님을 볼 것임이요”', ref: '마태복음 5:8', worldview: '천국 품성' },
+      { text: '“화평하게 하는 자는 복이 있나니 그들이 하나님의 아들이라 일컬음을 받을 것임이요”', ref: '마태복음 5:9', worldview: '하나님 나라의 평화' },
+      { text: '“너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라”', ref: '마태복음 5:16', worldview: '세상의 빛' },
+      { text: '“누구든지 나를 따라오려거든 자기를 부인하고 자기 십자가를 지고 나를 따를 것이니라”', ref: '마태복음 16:24', worldview: '제자도의 본질' },
+      { text: '“사람이 만일 온 천하를 얻고도 제 목숨을 잃으면 무엇이 유익하리요”', ref: '마태복음 16:26', worldview: '영생과 가치관' },
+      { text: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기 세계관' },
+      { text: '“내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라”', ref: '요한복음 14:6', worldview: '구원의 유일성' },
+      { text: '“나는 포도나무요 너희는 가지라 그가 내 안에, 내가 그 안에 거하면 사람이 열매를 많이 맺나니”', ref: '요한복음 15:5', worldview: '주님과의 연합' },
+      { text: '“볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라”', ref: '마태복음 28:20', worldview: '임마누엘 동행' }
+    ];
+
+    const SCENARIOS = [
+      { id: 'sc1', cat: 'side', catName: '4. 이웃', diff: 1, title: '가족이 무심코 던진 서운한 말에 짜증 대신 부드럽게 대답하기', wwjd: '가까운 사이일수록 예의를 지키며 온유하게 말했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc2', cat: 'side', catName: '4. 이웃', diff: 1, title: '엘리베이터나 문 앞에서 타인을 위해 잠깐 기다려 주기', wwjd: '일상의 작은 배려 속에서 먼저 남을 대접했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc3', cat: 'side', catName: '4. 이웃', diff: 1, title: '대화 중 상대의 말을 끊지 않고 끝까지 경청하기', wwjd: '내 주장을 앞세우기보다 상대의 마음을 먼저 헤아렸는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc4', cat: 'side', catName: '4. 이웃', diff: 2, title: '단톡방이나 모임에서 소외된 사람에게 먼저 안부 인사 건네기', wwjd: '관심 밖에 있는 이웃에게 예수님의 따뜻함을 전했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc5', cat: 'side', catName: '4. 이웃', diff: 2, title: '부모님이나 배우자의 잔소리에 날 선 변명 대신 감사로 응답하기', wwjd: '감정이 상하는 순간에도 존중과 사랑의 태도를 유지했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc6', cat: 'side', catName: '4. 이웃', diff: 2, title: '나와 정치·사회적 의견이 다른 사람의 인격을 비난하지 않기', wwjd: '의견의 차이를 넘어 한 영혼으로 존중했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc7', cat: 'side', catName: '4. 이웃', diff: 2, title: '상대의 실수를 보고 속으로 비웃거나 판단하지 않기', wwjd: '내가 먼저 긍휼을 입은 죄인임을 기억했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc8', cat: 'side', catName: '4. 이웃', diff: 3, title: '내 뒤에서 험담한 동료나 지인을 똑같이 험담하지 않고 덮어주기', wwjd: '악을 악으로 갚지 않고 입술을 지켰는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc9', cat: 'side', catName: '4. 이웃', diff: 3, title: '먼저 사과해야 할 상황에서 자존심을 꺾고 연락하기', wwjd: '화평하게 하는 자의 복을 선택했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc10', cat: 'side', catName: '4. 이웃', diff: 3, title: 'SNS에서 누군가를 조롱하거나 저격하는 댓글에 동조하지 않기', wwjd: '온라인 익명성 속에서도 코람데오를 지켰는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc11', cat: 'side', catName: '4. 이웃', diff: 3, title: '내게 반복적으로 무리한 부탁을 하는 지인을 온유하게 대하기', wwjd: '분노로 끊어내기보다 지혜롭고 사랑스럽게 경계를 세웠는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc12', cat: 'side', catName: '4. 이웃', diff: 4, title: '내 공로를 가로채거나 나를 깎아내린 상사/동료를 용서하기', wwjd: '억울함 속에서도 주님의 공의를 믿고 용서를 결단했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc13', cat: 'side', catName: '4. 이웃', diff: 4, title: '오래전 내게 깊은 상처를 준 사람을 떠올릴 때 저주 대신 회복 빌기', wwjd: '일흔 번씩 일곱 번이라도 용서하라는 말씀을 붙들었는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc14', cat: 'side', catName: '4. 이웃', diff: 4, title: '자녀나 후배가 크게 실패했을 때 비난 대신 품어주고 격려하기', wwjd: '탕자를 기다리신 아버지의 마음으로 안아주었는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc15', cat: 'side', catName: '4. 이웃', diff: 4, title: '교회나 공동체 내 갈등 상황에서 편 가르기 대신 중재자 되기', wwjd: '분열이 아닌 하나 됨을 위해 기도하며 섬겼는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc16', cat: 'side', catName: '4. 이웃', diff: 5, title: '나를 악의적으로 모함하고 해를 끼친 원수를 위해 무릎 꿇고 축복 기도하기', wwjd: '인간의 힘으로는 불가능한 원수 사랑을 주님께 의지해 행했는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc17', cat: 'side', catName: '4. 이웃', diff: 5, title: '용서하기 힘든 가족의 과오를 조건 없이 껴안고 관계 회복 시작하기', wwjd: '십자가의 사랑을 실제 혈연 관계 속에서 살아냈는가?', verse: '“나는 너희에게 이르노니 너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”', ref: '마태복음 5:44', worldview: '천국 품성·사랑' },
+      { id: 'sc18', cat: 'in', catName: '3. 마음', diff: 1, title: '지각이나 약속 지연 시 핑계 대지 않고 솔직히 사과하기', wwjd: '교통 핑계 등 작은 거짓말 없이 정직하게 말했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc19', cat: 'in', catName: '3. 마음', diff: 1, title: '대화 중 내 경력이나 성과를 과장해 부풀리지 않기', wwjd: '사람에게 인정받으려 사실을 왜곡하지 않았는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc20', cat: 'in', catName: '3. 마음', diff: 1, title: '모르는 내용을 아는 척하지 않고 솔직히 “잘 모릅니다” 말하기', wwjd: '허세 대신 진실함을 선택했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc21', cat: 'in', catName: '3. 마음', diff: 2, title: '업무·학업 실수를 남 탓으로 돌리지 않고 내 책임 인정하기', wwjd: '비난을 피하려 책임을 전가하지 않았는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc22', cat: 'in', catName: '3. 마음', diff: 2, title: '가게에서 거스름돈을 더 받았거나 계산 착오를 발견했을 때 돌려주기', wwjd: '아무도 모르는 작은 이득 앞에서도 정직했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc23', cat: 'in', catName: '3. 마음', diff: 2, title: '중고거래나 판매 시 물건의 흠집이나 단점을 숨기지 않고 알리기', wwjd: '내 이익보다 상대의 신뢰와 정직을 우선했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc24', cat: 'in', catName: '3. 마음', diff: 2, title: '남의 창작물이나 자료를 출처 없이 내 것처럼 쓰지 않기', wwjd: '보이지 않는 저작권과 수고를 정직하게 존중했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc25', cat: 'in', catName: '3. 마음', diff: 3, title: '회식·모임 정산이나 회비 사용 내역을 1원까지 투명하게 처리하기', wwjd: '공동체 재정을 코람데오 앞에서 정직히 다루었는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc26', cat: 'in', catName: '3. 마음', diff: 3, title: '회사 법인카드나 비품을 사적인 용도로 유용하지 않기', wwjd: '관행이라는 이름으로 작은 불의를 합리화하지 않았는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc27', cat: 'in', catName: '3. 마음', diff: 3, title: '이력서·보고서·과제 작성 시 거짓 수치나 허위 내용을 넣지 않기', wwjd: '성공보다 하나님의 시선 앞에서의 떳떳함을 택했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc28', cat: 'in', catName: '3. 마음', diff: 3, title: '지인과의 대화에서 확인되지 않은 소문이나 가짜뉴스를 퍼뜨리지 않기', wwjd: '진실이 확인되지 않은 말로 이웃의 명예를 해치지 않았는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc29', cat: 'in', catName: '3. 마음', diff: 4, title: '세금 신고나 계약서 작성 시 탈법·편법의 유혹을 단호히 거절하기', wwjd: '세상 관행이 아닌 말씀의 정직한 법을 따랐는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc30', cat: 'in', catName: '3. 마음', diff: 4, title: '불이익이 예상되더라도 잘못된 보고나 부정 행위에 동조하지 않기', wwjd: '진실을 지키기 위해 손해를 감수할 용기를 냈는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc31', cat: 'in', catName: '3. 마음', diff: 4, title: '가족에게 숨기고 싶던 비밀이나 잘못을 정직하게 고백하고 용서 구하기', wwjd: '어둠 속에 숨기지 않고 빛 가운데로 나왔는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc32', cat: 'in', catName: '3. 마음', diff: 4, title: '타인의 비밀을 지킬 약속을 끝까지 지키고 가십거리로 삼지 않기', wwjd: '신뢰를 저버리지 않고 입을 무겁게 지켰는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc33', cat: 'in', catName: '3. 마음', diff: 5, title: '직장이나 공동체의 구조적 부정에 대해 진실의 편에 서서 바르게 말하기', wwjd: '불의와 타협하면 편할 자리에서도 진리를 택했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc34', cat: 'in', catName: '3. 마음', diff: 5, title: '내 평판이 무너질 수 있는 과거의 잘못을 정직하게 직면하고 바로잡기', wwjd: '사람 앞의 체면보다 하나님 앞의 청결함을 택했는가?', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라”', ref: '마태복음 5:37', worldview: '빛의 자녀·진실' },
+      { id: 'sc35', cat: 'in', catName: '3. 마음', diff: 1, title: '충동구매나 불필요한 소비 유혹 앞에서 잠시 멈추고 기도하기', wwjd: '소유욕이 아닌 필요와 청지기 정신으로 소비했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc36', cat: 'in', catName: '3. 마음', diff: 1, title: '오늘 내게 주어진 음식과 일용할 양식에 진심으로 감사하기', wwjd: '당연하게 여기지 않고 공급하시는 하나님을 기억했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc37', cat: 'in', catName: '3. 마음', diff: 1, title: '타인의 부와 명품을 보고 부러움이나 박탈감에 빠지지 않기', wwjd: '내 가치가 소유에 있지 않음을 고백했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc38', cat: 'in', catName: '3. 마음', diff: 2, title: '배달·서비스 종사자나 아르바이트생에게 정당한 대가와 예의를 다하기', wwjd: '돈으로 사람을 부린다는 교만을 버렸는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc39', cat: 'in', catName: '3. 마음', diff: 2, title: '식사 자리에서 얻어먹기만 하지 않고 기쁨으로 먼저 계산하기', wwjd: '인색함을 버리고 베푸는 즐거움을 선택했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc40', cat: 'in', catName: '3. 마음', diff: 2, title: '빌린 돈이나 물건을 약속한 기한보다 먼저 정직하게 갚기', wwjd: '타인의 재산에 대해 성실한 태도를 지켰는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc41', cat: 'in', catName: '3. 마음', diff: 2, title: '주식·코인·부동산 등 재테크에 마음이 빼앗겨 예배와 묵상을 놓치지 않기', wwjd: '재물과 하나님을 겸하여 섬기지 않겠다고 결단했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc42', cat: 'in', catName: '3. 마음', diff: 3, title: '수입의 일부를 미리 구별해 가난한 이웃과 선교를 위해 흘려보내기', wwjd: '남는 것이 아니라 첫 열매로 나눔을 실천했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc43', cat: 'in', catName: '3. 마음', diff: 3, title: '경제적으로 어려운 지인의 사정을 알고 조용히 식사나 필요를 돕기', wwjd: '오른손이 하는 것을 왼손이 모르게 구제했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc44', cat: 'in', catName: '3. 마음', diff: 3, title: '과도한 빚이나 투기성 투자에 대한 탐심을 내려놓기', wwjd: '일확천금의 유혹을 물리치고 성실한 노동을 택했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc45', cat: 'in', catName: '3. 마음', diff: 3, title: '가족과 재정 문제를 투명하게 공유하고 검소한 생활 기준 세우기', wwjd: '물질의 주인이 하나님이심을 가정 안에 세웠는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc46', cat: 'in', catName: '3. 마음', diff: 4, title: '내 시간과 물질의 큰 손해를 감수하고 어려운 이웃의 급한 필요 돕기', wwjd: '계산기를 두드리지 않고 지극히 작은 자를 주님 대하듯 했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc47', cat: 'in', catName: '3. 마음', diff: 4, title: '계약이나 거래에서 상대의 무지를 이용해 폭리를 취하지 않기', wwjd: '정당한 이익 이상의 탐욕을 스스로 제한했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc48', cat: 'in', catName: '3. 마음', diff: 4, title: '소득이 줄거나 재정적 압박이 올 때도 십일조·나눔의 마음을 잃지 않기', wwjd: '풍요할 때뿐 아니라 궁핍할 때도 주권을 신뢰했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc49', cat: 'in', catName: '3. 마음', diff: 4, title: '상속·재산 분배나 금전 이해관계 속에서 화평과 양보를 선택하기', wwjd: '돈 때문에 혈육과 이웃의 마음을 잃지 않았는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc50', cat: 'in', catName: '3. 마음', diff: 5, title: '내 삶의 가장 귀한 재물이나 기득권을 하나님 나라를 위해 기꺼이 내려놓기', wwjd: '부자 청년의 한계를 넘어 예수님을 따르는 자유를 택했는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc51', cat: 'in', catName: '3. 마음', diff: 5, title: '사기를 당했거나 억울한 금전 피해를 입었을 때 원망 대신 주님께 맡기기', wwjd: '잃어버린 재물보다 영혼의 평안과 사랑을 지켰는가?', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라”', ref: '누가복음 12:15', worldview: '청지기·영생' },
+      { id: 'sc52', cat: 'side', catName: '4. 이웃', diff: 1, title: '집이나 사무실 공용 공간의 쓰레기·설거지를 말없이 먼저 치우기', wwjd: '누군가 하겠지 미루지 않고 먼저 손을 내밀었는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc53', cat: 'side', catName: '4. 이웃', diff: 1, title: '나보다 나이가 어리거나 직급이 낮은 사람에게도 존댓말과 예의 갖추기', wwjd: '모든 사람을 주님 형상대로 존귀하게 대했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc54', cat: 'side', catName: '4. 이웃', diff: 1, title: '식당이나 매장에서 일하는 분들에게 따뜻한 감사 인사 건네기', wwjd: '보이지 않는 수고를 당연시하지 않았는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc55', cat: 'side', catName: '4. 이웃', diff: 2, title: '모임 후 남들이 기피하는 뒷정리와 청소를 자진해서 맡기', wwjd: '드러나는 자리보다 보이지 않는 섬김을 택했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc56', cat: 'side', catName: '4. 이웃', diff: 2, title: '내 성취나 선행을 남에게 은근히 자랑하고 싶은 마음 내려놓기', wwjd: '사람의 칭찬이 아닌 아버지의 은밀한 상급을 바랐는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc57', cat: 'side', catName: '4. 이웃', diff: 2, title: '내가 잘 아는 분야라도 상대의 조언을 겸손히 경청하기', wwjd: '교만한 가르침이 아니라 배우는 자세를 가졌는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc58', cat: 'side', catName: '4. 이웃', diff: 2, title: '비 오는 날이나 무거운 짐을 든 이웃을 보고 지나치지 않고 돕기', wwjd: '바쁜 걸음을 멈추고 선한 사마리아인이 되었는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc59', cat: 'side', catName: '4. 이웃', diff: 3, title: '칭찬도 보상도 없는 교회·지역사회 봉사를 기쁨으로 감당하기', wwjd: '대가를 바라지 않는 순수한 섬김을 실천했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc60', cat: 'side', catName: '4. 이웃', diff: 3, title: '회의나 모임에서 내 아이디어가 채택되지 않아도 기꺼이 협력하기', wwjd: '내 자존심보다 공동체의 유익을 앞세웠는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc61', cat: 'side', catName: '4. 이웃', diff: 3, title: '후배나 신입이 실수했을 때 다그치기보다 차분히 가르쳐 세워주기', wwjd: '리더의 권위를 남용하지 않고 섬기는 본을 보였는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc62', cat: 'side', catName: '4. 이웃', diff: 3, title: '부모님이나 연로하신 어르신의 반복되는 이야기를 지루해하지 않고 듣기', wwjd: '시간을 내어 드리는 사랑의 섬김을 했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc63', cat: 'side', catName: '4. 이웃', diff: 4, title: '내가 대접받아야 할 위치에서도 먼저 허리를 숙여 궂은일 감당하기', wwjd: '제자들의 발을 씻기신 예수님의 겸손을 본받았는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc64', cat: 'side', catName: '4. 이웃', diff: 4, title: '공동체에서 주목받지 못하는 약자나 소외된 이의 곁에 앉아 친구 되기', wwjd: '높은 자리가 아닌 낮은 자리로 내려갔는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc65', cat: 'side', catName: '4. 이웃', diff: 4, title: '타인의 성공을 시기하지 않고 진심으로 박수치며 축복해 주기', wwjd: '내 부족함이 아니라 주님의 은혜로 기뻐했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc66', cat: 'side', catName: '4. 이웃', diff: 4, title: '공개적인 오해나 비난 앞에서 즉시 해명하기보다 침묵과 온유로 반응하기', wwjd: '십자가 앞에서 잠잠하셨던 주님을 묵상했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc67', cat: 'side', catName: '4. 이웃', diff: 5, title: '나를 무시하던 사람에게 원한 없이 정중하고 따뜻하게 섬김 베풀기', wwjd: '자존심을 완전히 십자가에 못 박고 종의 형체를 취했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc68', cat: 'side', catName: '4. 이웃', diff: 5, title: '가장 편한 휴식 시간과 에너지를 쪼개어 병든 이나 고통받는 이 돌보기', wwjd: '자기 부인의 자리까지 나아가 이웃을 사랑했는가?', verse: '“인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고”', ref: '마가복음 10:45', worldview: '섬김의 리더십' },
+      { id: 'sc69', cat: 'up', catName: '1. 하나님', diff: 1, title: '아침에 눈 뜨자마자 스마트폰 뉴스/SNS 대신 짧은 기도로 하루 시작하기', wwjd: '불안한 세상 소식보다 주님의 평안으로 하루를 열었는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc70', cat: 'up', catName: '1. 하나님', diff: 1, title: '예상치 못한 교통체증이나 일정 지연 속에서 조급함과 화 가라앉히기', wwjd: '작은 변수 앞에서도 마음의 평정심을 지켰는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc71', cat: 'up', catName: '1. 하나님', diff: 1, title: '자기 전 오늘 하루 걱정거리를 주님 손에 올려드리고 잠들기', wwjd: '염려를 껴안고 자지 않고 아버지께 맡겼는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc72', cat: 'up', catName: '1. 하나님', diff: 2, title: '실수한 과거를 계속 자책하며 무너지지 않고 은혜로 다시 일어서기', wwjd: '정죄감이 아닌 주님의 용서와 회복을 신뢰했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc73', cat: 'up', catName: '1. 하나님', diff: 2, title: '남들의 빠른 속도와 성취를 보고 조바심 내지 않기', wwjd: '하나님이 정하신 나만의 때와 속도를 신뢰했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc74', cat: 'up', catName: '1. 하나님', diff: 2, title: '몸이 피곤하거나 우울감이 올 때 감정에 휩쓸리지 않고 찬양·말씀 붙들기', wwjd: '감정의 주인이 되시는 주님께 마음을 고정했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc75', cat: 'up', catName: '1. 하나님', diff: 3, title: '취업·사업·진로 등 불확실한 미래 앞에서 두려움 대신 말씀 붙들기', wwjd: '공중의 새를 먹이시는 아버지의 돌보심을 믿었는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc76', cat: 'up', catName: '1. 하나님', diff: 3, title: '갑작스러운 건강 이상이나 가족의 위기 소식 앞에서 기도로 중심 잡기', wwjd: '풍랑 속 배 안에서도 주무시던 예수님을 깨워 의지했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc77', cat: 'up', catName: '1. 하나님', diff: 3, title: '중요한 시험·면접·발표 앞에서 결과에 대한 집착을 내려놓기', wwjd: '최선을 다한 뒤 결과의 주권을 하나님께 맡겼는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc78', cat: 'up', catName: '1. 하나님', diff: 3, title: '인간관계가 틀어질까 봐 두려워 비굴하게 눈치 보지 않기', wwjd: '사람을 두려워하지 않고 하나님 한 분만 경외했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc79', cat: 'up', catName: '1. 하나님', diff: 4, title: '오랫동안 기도한 제목이 응답되지 않는 것 같을 때도 신뢰 유지하기', wwjd: '내 뜻이 아닌 하나님의 선하신 뜻을 끝까지 기다렸는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc80', cat: 'up', catName: '1. 하나님', diff: 4, title: '경제적 위기나 실직·감봉 등 현실적 압박 속에서 원망하지 않기', wwjd: '광야의 만나를 주시는 주님의 신실하심을 믿었는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc81', cat: 'up', catName: '1. 하나님', diff: 4, title: '주변 모두가 불안해하며 패닉에 빠질 때 차분하게 평안을 전하기', wwjd: '세상이 줄 수 없는 샬롬의 통로로 서 있었는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc82', cat: 'up', catName: '1. 하나님', diff: 4, title: '사후세계와 영생의 소망을 기억하며 죽음과 노화에 대한 두려움 이기기', wwjd: '부활과 생명이신 예수님을 온전히 신뢰했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc83', cat: 'up', catName: '1. 하나님', diff: 5, title: '감당하기 벅찬 고난의 한복판에서도 “주님 뜻대로 하옵소서” 고백하기', wwjd: '겟세마네의 기도를 내 삶의 고난 속에서 드렸는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc84', cat: 'up', catName: '1. 하나님', diff: 5, title: '모든 안전장치가 무너진 것 같은 순간에도 하나님 한 분만으로 만족하기', wwjd: '여호와가 나의 목자이시니 부족함이 없음을 고백했는가?', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라... 마음에 근심하지도 말고 두려워하지도 말라”', ref: '요한복음 14:27', worldview: '주권 신뢰·샬롬' },
+      { id: 'sc85', cat: 'front', catName: '2. 사명', diff: 1, title: '스마트폰·영상 시청 시간을 줄이고 영혼을 살찌우는 시간 확보하기', wwjd: '시간을 허비하지 않고 주님 다시 오심을 의식하며 살았는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc86', cat: 'front', catName: '2. 사명', diff: 1, title: '식사나 일상의 작은 순간마다 하나님 나라의 백성임을 자각하기', wwjd: '세속의 리듬 속에서도 코람데오의 영성을 지켰는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc87', cat: 'front', catName: '2. 사명', diff: 1, title: '음란물·폭력적 미디어 등 마음을 더럽히는 콘텐츠 단호히 끄기', wwjd: '마음이 청결한 자가 하나님을 본다는 말씀을 지켰는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc88', cat: 'front', catName: '2. 사명', diff: 2, title: '직장이나 학교에서 내가 그리스도인임을 부끄러워하지 않고 드러내기', wwjd: '숨은 제자가 아니라 빛과 소금으로 정체성을 지켰는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc89', cat: 'front', catName: '2. 사명', diff: 2, title: '주일을 단순한 주말 휴일이 아닌 주님의 날로 거룩히 구별하기', wwjd: '일주일의 우선순위를 하나님 나라에 두었는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc90', cat: 'front', catName: '2. 사명', diff: 2, title: '세상의 성공 기준(학벌·연봉·외모)으로 사람을 평가하지 않기', wwjd: '하나님 나라의 눈으로 한 영혼의 가치를 바라보았는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc91', cat: 'front', catName: '2. 사명', diff: 3, title: '오늘 주님이 다시 오신다면 부끄럽지 않을 모습으로 하루를 정리하기', wwjd: '종말론적 깨어있음으로 매 순간을 성실히 살았는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc92', cat: 'front', catName: '2. 사명', diff: 3, title: '직업과 일상 노동을 단순 생계 수단이 아닌 하나님의 소명으로 감당하기', wwjd: '일터가 곧 하나님 나라의 선교지임을 기억했는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc93', cat: 'front', catName: '2. 사명', diff: 3, title: '기회 있을 때마다 믿지 않는 지인에게 자연스럽게 복음과 간증 나누기', wwjd: '영혼 구원을 향한 예수님의 마음을 품었는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc94', cat: 'front', catName: '2. 사명', diff: 3, title: '세상 유행이나 다수의 여론이 성경 가치관과 다를 때 분별력 지키기', wwjd: '이 세대를 본받지 않고 마음을 새롭게 함으로 변화를 받았는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc95', cat: 'front', catName: '2. 사명', diff: 4, title: '승진·성공의 기회 앞에서도 신앙 양심과 예배가 무너진다면 거절하기', wwjd: '온 천하를 얻고도 목숨을 잃지 않는 영적 지혜를 택했는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc96', cat: 'front', catName: '2. 사명', diff: 4, title: '소외된 이웃·고아·과부·이주민을 향한 하나님의 공의에 관심 갖기', wwjd: '하나님 나라의 정의와 긍휼이 내 삶에 흐르게 했는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc97', cat: 'front', catName: '2. 사명', diff: 4, title: '신앙 때문에 조롱이나 불이익을 당할 때 기쁨으로 감수하기', wwjd: '의를 위하여 박해를 받는 자에게 주신 천국 복을 믿었는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc98', cat: 'front', catName: '2. 사명', diff: 4, title: '내 인생의 장기 계획(결혼·이직·은퇴)을 내 욕망이 아닌 사명으로 세우기', wwjd: '내 나라가 아닌 주님의 나라가 임하기를 구했는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc99', cat: 'front', catName: '2. 사명', diff: 5, title: '예수 그리스도를 따르기 위해 세상에서 누릴 수 있는 큰 영광을 포기하기', wwjd: '좁은 문으로 들어가는 제자의 길을 온몸으로 걸었는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' },
+      { id: 'sc100', cat: 'front', catName: '2. 사명', diff: 5, title: '생명이나 인생의 전부를 걸고 주님의 지상명령(전도·선교·제자삼기)에 헌신하기', wwjd: '세상 끝날까지 함께하신다는 약속을 믿고 순종했는가?', verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라”', ref: '마태복음 6:33', worldview: '하나님 나라·재림' }
+    ];
+
+    
+    const INTENSIVE_TRAININGS = [
+      { id: 'short_mission', name: '단기선교', desc: '국내외 선교 현장 파송 및 복음 사역 참여', icon: 'plane' },
+      { id: 'retreat', name: '수련회', desc: '말씀과 기도에 집중하는 영적 수련회/부흥회 참여', icon: 'tent' },
+      { id: 'program', name: '집중훈련 (교회/단체 프로그램)', desc: '제자훈련, 성경대학, 선교단체 집중 양육 과정', icon: 'graduation-cap' }
+    ];
+
+    const SAMPLE_FRIENDS = [
+      { uid: 'kakao_바울', provider: 'kakao', name: '바울', level: 'Lv.7 깊이 뿌리내린 청지기' },
+      { uid: 'naver_루디아', provider: 'naver', name: '루디아', level: 'Lv.6 흔들리지 않는 제자' },
+      { uid: 'google_디모데', provider: 'google', name: '디모데', level: 'Lv.5 꾸준히 걷는 동행자' },
+      { uid: 'kakao_마리아', provider: 'kakao', name: '마리아', level: 'Lv.6 흔들리지 않는 제자' },
+      { uid: 'naver_베드로', provider: 'naver', name: '베드로', level: 'Lv.5 꾸준히 걷는 동행자' },
+      { uid: 'google_요한', provider: 'google', name: '요한', level: 'Lv.8 빛을 비추는 본보기' }
+    ];
+
+    const TRAININGS = [
+      { id: 'worship', name: '예배', desc: '주일/일상 속 하나님을 높이는 공적·개인 예배', icon: 'church' },
+      { id: 'praise', name: '찬송·암송', desc: '찬양과 말씀 암송(오늘의 심비)으로 주님을 높임', icon: 'music', linkUrl: 'https://m.sarang.org/pub/recitation/simbi.asp', linkLabel: '오늘의 심비 ↗' },
+      { id: 'bible', name: '성경 읽기', desc: '복음서와 오늘의 성경말씀을 직접 읽음', icon: 'book-open', linkUrl: 'https://www.youtube.com/playlist?list=PLONu2vegfV01tKPoYdEJSwRsUsAdavaz2', linkLabel: '사랑공동체 성경읽기 ↗' },
+      { id: 'qt', name: '말씀 묵상', desc: '말씀이 내 삶에 어떻게 적용되는지 깊이 묵상', icon: 'sparkles', linkUrl: 'https://m.sarang.org/pub/qt/qt.asp', linkLabel: '오늘의 큐티 ↗' },
+      { id: 'prayer', name: '기도', desc: '내 뜻을 관철함이 아닌 주님의 뜻을 구하는 대화', icon: 'heart-handshake' },
+      { id: 'service', name: '봉사', pts: 10, desc: '공동체와 이웃을 위해 시간과 재능을 드림 (+10점)', icon: 'hand-helping' },
+      { id: 'charity', name: '구제', pts: 10, desc: '어려운 이웃의 필요를 실제적으로 돕는 나눔 (+10점)', icon: 'gift' },
+      { id: 'offering', name: '헌금', desc: '모든 소유가 주님의 것임을 고백하는 청지기 훈련', icon: 'coins' },
+      { id: 'evangelism', name: '전도', desc: '삶과 입술로 예수 그리스도의 복음을 전함', icon: 'megaphone' },
+      { id: 'mission', name: '선교', pts: 10, desc: '이웃과 열방, 소외된 현장을 향한 파송의 마음 (+10점)', icon: 'globe' },
+      { id: 'fellowship', name: '교제', desc: '성도 간 서로 돌아보며 사랑과 은혜를 나눔', icon: 'users' },
+      { id: 'discipleship', name: '양육', pts: 10, desc: '말씀으로 다음 세대와 지체를 세워감 (+10점)', icon: 'sprout' }
+    ];
+
+    // --- 2. STATE MANAGEMENT ---
+    const AUTH_KEY = 'coram_deo_auth_v1';
+    const STORAGE_PREFIX = 'coram_deo_state_v1_';
+    function loadAuth() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { provider: 'guest', name: '게스트', uid: 'guest' };
+    }
+    let currentUser = loadAuth();
+    function getStorageKey() {
+      return STORAGE_PREFIX + (currentUser ? currentUser.uid : 'guest');
+    }
+
+    function getDateStr(daysAgo = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function createSampleState() {
+      const dailyTraining = {};
+      const checks = [];
+      // Generate realistic 14-day history showing meaningful correlation between deep training (qt, prayer, bible) and higher-difficulty obedience
+      const samplePattern = [
+        { ago: 13, tr: ['worship', 'bible'], ch: [{ id: 'sc1', ok: true }, { id: 'sc2', ok: false }] },
+        { ago: 12, tr: ['prayer', 'praise'], ch: [{ id: 'sc4', ok: true }, { id: 'sc10', ok: false }] },
+        { ago: 11, tr: ['bible', 'qt', 'prayer'], ch: [{ id: 'sc2', ok: true }, { id: 'sc8', ok: true }] },
+        { ago: 10, tr: ['worship'], ch: [{ id: 'sc1', ok: true }, { id: 'sc3', ok: false }] },
+        { ago: 9, tr: ['bible', 'qt', 'prayer', 'praise'], ch: [{ id: 'sc5', ok: true }, { id: 'sc6', ok: true }, { id: 'sc11', ok: true }] },
+        { ago: 8, tr: ['prayer', 'service'], ch: [{ id: 'sc8', ok: true }, { id: 'sc7', ok: false }] },
+        { ago: 7, tr: ['worship', 'offering', 'praise', 'bible', 'qt'], ch: [{ id: 'sc1', ok: true }, { id: 'sc10', ok: true }, { id: 'sc12', ok: true }] },
+        { ago: 6, tr: ['bible', 'qt', 'prayer'], ch: [{ id: 'sc4', ok: true }, { id: 'sc2', ok: true }] },
+        { ago: 5, tr: ['praise'], ch: [{ id: 'sc6', ok: false }, { id: 'sc9', ok: false }] },
+        { ago: 4, tr: ['bible', 'qt', 'prayer', 'charity'], ch: [{ id: 'sc7', ok: true }, { id: 'sc5', ok: true }] },
+        { ago: 3, tr: ['bible', 'prayer', 'qt', 'praise'], ch: [{ id: 'sc3', ok: true }, { id: 'sc11', ok: true }] },
+        { ago: 2, tr: ['worship', 'bible', 'qt'], ch: [{ id: 'sc1', ok: true }, { id: 'sc10', ok: true }] },
+        { ago: 1, tr: ['bible', 'qt', 'prayer', 'service', 'praise'], ch: [{ id: 'sc12', ok: true }, { id: 'sc8', ok: true }, { id: 'sc4', ok: true }] },
+        { ago: 0, tr: ['bible', 'qt', 'prayer'], ch: [{ id: 'sc6', ok: true }] }
+      ];
+
+      samplePattern.forEach((day, idx) => {
+        const ds = getDateStr(day.ago);
+        dailyTraining[ds] = day.tr;
+        day.ch.forEach((c, cIdx) => {
+          const sc = SCENARIOS.find(s => s.id === c.id);
+          if (sc) {
+            checks.push({
+              uid: `sample_${idx}_${cIdx}`,
+              scenarioId: sc.id,
+              cat: sc.cat,
+              catName: sc.catName,
+              diff: sc.diff,
+              title: sc.title,
+              obeyed: c.ok,
+              points: c.ok ? DIFFICULTY_POINTS[sc.diff] : 0,
+              date: ds,
+              note: c.ok ? '예수님이라면 어떻게 하셨을까 떠올리며 순종함' : '감정이 앞서 잠시 흔들렸으나 회개하고 다시 주님을 바라봄'
+            });
+          }
+        });
+      });
+
+      return {
+        verseIdx: null,
+        activeCat: 'all',
+        activeDiff: 'all',
+        searchQuery: '',
+        selectedTrainingDate: getDateStr(0),
+        dailyTargets: ['worship', 'praise', 'bible', 'qt', 'prayer'],
+        manualTrainingPenalty: 0,
+        baseLevel: 0,
+        dailyTraining,
+        sermon: { img: '', decision: '', applied: false, date: '' },
+        qtLogs: [],
+        evangelisms: [],
+        prayers: [{ id: 'pr_1', title: '가족의 영적 평안', target: '가족', content: '매일 말씀 안에서 서로 사랑하고 화목하도록', answered: false, date: getDateStr(2) }],
+        intensiveLogs: [{ id: 'int_1', title: '가을 말씀 사경회', content: '3일간 말씀 묵상 및 기도 집중', period: '3일', score: 10, itemId: 'qt', itemName: '말씀 묵상', date: getDateStr(3) }],
+        pillarPeriod: 'all',
+        trainingPeriod: 'all',
+        friends: [SAMPLE_FRIENDS[0], SAMPLE_FRIENDS[1]],
+        sharedPosts: [
+          {
+            id: 'post_init_1',
+            authorUid: 'guest',
+            authorName: '나',
+            date: getDateStr(1),
+            title: '세상의 가치관과 충돌할 때 손해를 보더라도 말씀의 편에 서기',
+            note: '조금 손해 보더라도 코람데오로 결정하니 마음이 오히려 평안했습니다.',
+            likes: 3,
+            likedByMe: false
+          }
+        ],
+        fellowshipBonus: 0.3,
+        checks
+      };
+    }
+
+    function createEmptyState() {
+      return {
+        verseIdx: null,
+        activeCat: 'all',
+        activeDiff: 'all',
+        searchQuery: '',
+        selectedTrainingDate: getDateStr(0),
+        dailyTargets: ['worship', 'praise', 'bible', 'qt', 'prayer'],
+        manualTrainingPenalty: 0,
+        baseLevel: 0,
+        dailyTraining: {},
+        sermon: { img: '', decision: '', applied: false, date: '' },
+        qtLogs: [],
+        evangelisms: [],
+        prayers: [],
+        intensiveLogs: [],
+        pillarPeriod: 'all',
+        trainingPeriod: 'all',
+        friends: [],
+        sharedPosts: [],
+        fellowshipBonus: 0,
+        checks: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.checks)) {
+            if (!parsed.sermon) parsed.sermon = { img: '', decision: '', applied: false, date: '' };
+            if (!Array.isArray(parsed.qtLogs)) parsed.qtLogs = [];
+            if (!Array.isArray(parsed.evangelisms)) parsed.evangelisms = [];
+            if (!Array.isArray(parsed.prayers)) parsed.prayers = [];
+            if (!Array.isArray(parsed.intensiveLogs)) parsed.intensiveLogs = [];
+            if (!parsed.pillarPeriod) parsed.pillarPeriod = 'all';
+            if (!parsed.trainingPeriod) parsed.trainingPeriod = 'all';
+            if (!Array.isArray(parsed.friends)) parsed.friends = [];
+            if (!Array.isArray(parsed.sharedPosts)) parsed.sharedPosts = [];
+            if (typeof parsed.fellowshipBonus !== 'number') parsed.fellowshipBonus = 0;
+            if (typeof parsed.searchQuery !== 'string') parsed.searchQuery = '';
+            if (!parsed.selectedTrainingDate) parsed.selectedTrainingDate = getDateStr(0);
+            if (!Array.isArray(parsed.dailyTargets)) parsed.dailyTargets = ['worship', 'praise', 'bible', 'qt', 'prayer'];
+            if (typeof parsed.manualTrainingPenalty !== 'number') parsed.manualTrainingPenalty = 0;
+            if (typeof parsed.baseLevel !== 'number') parsed.baseLevel = 0;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createSampleState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getStorageKey(), JSON.stringify(state));
+      } catch (e) {}
+      if (typeof pushStateToCloud === 'function') pushStateToCloud();
+    }
+
+    let state = loadState();
+    let pendingModalAction = null;
+    let charts = { home: null, training: null, radar: null, trainingRadar: null, corr: null };
+
+    // --- 3. ANALYTICS & HELPERS ---
+    function getPracticeTotalScore() {
+      return state.checks.reduce((sum, c) => sum + (c.points || 0), 0);
+    }
+
+    function getTotalScore() {
+      const baseLv = state.baseLevel ? LEVELS.find(l => l.level === state.baseLevel) : null;
+      const basePts = baseLv ? baseLv.min : 0;
+      return Number((basePts + getPracticeTotalScore() + getTrainingTotalScore()).toFixed(1));
+    }
+
+    function getTrainingPts(tid) {
+      const t = TRAININGS.find(x => x.id === tid);
+      return (t && t.pts) ? t.pts : TRAINING_POINT_PER_ITEM;
+    }
+
+    function getEvangelismScore(ev) {
+      let s = 0;
+      if (ev.effort) s += 10;
+      if (ev.invite) s += 50;
+      if (ev.reg) s += 100;
+      if (ev.baptism) s += 1000;
+      return s;
+    }
+
+    function getTrainingTotalScore() {
+      const today = getDateStr(0);
+      const targets = state.dailyTargets || [];
+      let score = 0;
+      const dates = Object.keys(state.dailyTraining || {});
+      dates.forEach(d => {
+        const doneList = state.dailyTraining[d] || [];
+        doneList.forEach(tid => { score += getTrainingPts(tid); });
+        if (d < today) {
+          const missedTargets = targets.filter(tid => !doneList.includes(tid)).length;
+          score -= missedTargets * 0.1;
+        }
+      });
+      // Sunday Sermon bonus: decision +20, applied +30
+      if (state.sermon && state.sermon.decision) score += 20;
+      if (state.sermon && state.sermon.applied) score += 30;
+      // QT bonus: decision +10, applied +20
+      (state.qtLogs || []).forEach(q => {
+        score += 10;
+        if (q.applied) score += 20;
+      });
+      // Prayer bonus: created +10, answered +100
+      (state.prayers || []).forEach(p => {
+        score += 10;
+        if (p.answered) score += 100;
+      });
+      // Evangelism Tae-sin-ja bonus: effort 10, invite 50, reg 100, baptism 1000
+      (state.evangelisms || []).forEach(ev => {
+        score += getEvangelismScore(ev);
+      });
+      score += (state.fellowshipBonus || 0);
+      score += (state.intensiveLogs || []).reduce((s, x) => s + (Number(x.score) || 0), 0);
+      score -= (state.manualTrainingPenalty || 0);
+      return Number(score.toFixed(1));
+    }
+
+    function getCurrentLevel(score) {
+      for (let i = LEVELS.length - 1; i >= 0; i--) {
+        if (score >= LEVELS[i].min) return LEVELS[i];
+      }
+      return LEVELS[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function pearsonCorrelation(xs, ys) {
+      const n = xs.length;
+      if (n < 2) return 0;
+      const meanX = xs.reduce((a, b) => a + b, 0) / n;
+      const meanY = ys.reduce((a, b) => a + b, 0) / n;
+      let num = 0, denX = 0, denY = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = xs[i] - meanX;
+        const dy = ys[i] - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+      }
+      const den = Math.sqrt(denX * denY);
+      return den === 0 ? 0 : num / den;
+    }
+
+    // --- 4. RENDER FUNCTIONS ---
+    function renderHeaderAndHome() {
+      const total = getTotalScore();
+      const lv = getCurrentLevel(total);
+      const nextLv = LEVELS.find(l => l.level === lv.level + 1);
+
+      const trTotal = getTrainingTotalScore();
+      const prTotal = getPracticeTotalScore();
+      document.getElementById('header-level-badge').textContent = `Lv.${lv.level} ${lv.name}`;
+      document.getElementById('header-total-score').textContent = total.toLocaleString();
+      const prEl = document.getElementById('header-practice-score');
+      if (prEl) prEl.textContent = prTotal.toLocaleString();
+      document.getElementById('header-training-score').textContent = trTotal.toLocaleString();
+      const userLabelEl = document.getElementById('header-user-label');
+      if (userLabelEl) {
+        const pMap = { kakao: '카카오', naver: '네이버', google: '구글', cloud: '동기화', guest: '간편 가입' };
+        userLabelEl.textContent = currentUser.provider === 'guest' ? '간편 가입' : `${pMap[currentUser.provider] || ''}·${currentUser.name}`;
+      }
+
+      document.getElementById('home-level-title').textContent = `Lv.${lv.level} ${lv.name}`;
+      document.getElementById('home-level-desc').textContent = lv.desc;
+      document.getElementById('home-level-emoji').textContent = lv.emoji;
+
+      if (nextLv) {
+        const span = nextLv.min - lv.min;
+        const pct = Math.min(100, Math.max(0, Math.round(((total - lv.min) / span) * 100)));
+        document.getElementById('home-next-level').textContent = `Lv.${nextLv.level} ${nextLv.name}`;
+        document.getElementById('home-progress-pct').textContent = pct;
+        document.getElementById('home-progress-bar').style.width = `${pct}%`;
+        document.getElementById('home-points-left').textContent = `다음 단계까지 ${(nextLv.min - total).toLocaleString()}점 남았습니다.`;
+      } else {
+        document.getElementById('home-next-level').textContent = '최고 단계 도달';
+        document.getElementById('home-progress-pct').textContent = '100';
+        document.getElementById('home-progress-bar').style.width = '100%';
+        document.getElementById('home-points-left').textContent = '오늘도 코람데오의 여정을 이어가세요!';
+      }
+
+      const todayNum = Number(getDateStr(0).replace(/-/g, ''));
+      const activeVerseIdx = state.verseIdx === null || state.verseIdx === undefined ? (todayNum % VERSES.length) : (state.verseIdx % VERSES.length);
+      const v = VERSES[activeVerseIdx];
+      document.getElementById('home-verse-date').textContent = getDateStr(0);
+      document.getElementById('home-verse-text').textContent = v.text;
+      document.getElementById('home-verse-ref').textContent = v.ref;
+      document.getElementById('home-verse-worldview').textContent = v.worldview;
+
+      const today = getDateStr(0);
+      const todayChecks = state.checks.filter(c => c.date === today);
+      const todayScore = todayChecks.reduce((s, c) => s + c.points, 0);
+      const todayObeyed = todayChecks.filter(c => c.obeyed).length;
+      const todayTr = (state.dailyTraining[today] || []).length;
+
+      document.getElementById('home-today-score').textContent = todayScore;
+      document.getElementById('home-today-count').textContent = `${todayObeyed}건 순종 기록`;
+      document.getElementById('home-today-training').textContent = todayTr;
+
+      const sm = state.sermon || {};
+      const smImgWrap = document.getElementById('home-sermon-img-wrap');
+      const smImg = document.getElementById('home-sermon-img');
+      const smDec = document.getElementById('home-sermon-decision');
+      const smSt = document.getElementById('home-sermon-status');
+      if (smImgWrap && smImg) {
+        if (sm.img) {
+          smImg.src = sm.img;
+          smImgWrap.classList.remove('hidden');
+        } else {
+          smImgWrap.classList.add('hidden');
+        }
+      }
+      if (smDec && smSt) {
+        if (sm.decision) {
+          smDec.textContent = sm.decision;
+          smSt.textContent = sm.applied ? '✓ 적용 완료 (+50점)' : '결단 중 (+20점)';
+          smSt.className = sm.applied ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        } else {
+          smDec.textContent = '훈련 > 예배에서 주일설교 이미지와 결단을 등록하면 이곳에 대표 대문으로 표시됩니다.';
+          smSt.textContent = '미작성';
+          smSt.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-slate-600';
+        }
+      }
+
+      renderHomeTrendChart();
+    }
+
+    function renderHomeTrendChart() {
+      const labels = [];
+      const cumulativeData = [];
+      const dates = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = getDateStr(i);
+        dates.push(d);
+        labels.push(d.slice(5).replace('-', '/'));
+      }
+
+      // Base score before 14 days
+      const firstDate = dates[0];
+      let running = state.checks.filter(c => c.date < firstDate).reduce((s, c) => s + c.points, 0);
+      dates.forEach(d => {
+        running += state.checks.filter(c => c.date === d).reduce((s, c) => s + c.points, 0);
+        cumulativeData.push(running);
+      });
+
+      const badge = document.getElementById('home-trend-badge');
+      const delta = cumulativeData[cumulativeData.length - 1] - cumulativeData[0];
+      badge.textContent = delta > 0 ? `+${delta}점 성장` : '유지 중';
+
+      const ctx = document.getElementById('homeTrendChart').getContext('2d');
+      if (charts.home) charts.home.destroy();
+      charts.home = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: '누적 제자도 점수',
+            data: cumulativeData,
+            borderColor: '#991B1B',
+            backgroundColor: 'rgba(153, 27, 27, 0.10)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 2.5,
+            pointBackgroundColor: '#991B1B'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 7 } },
+            y: { beginAtZero: true, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderCheckTab() {
+      // Category chips
+      const catWrap = document.getElementById('check-category-filters');
+      catWrap.innerHTML = CATEGORIES.map(c => {
+        const active = state.activeCat === c.id;
+        return `<button data-cat="${c.id}" class="cat-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-[#991B1B] text-white' : 'bg-white border border-stone-200 text-slate-600'}">${c.name}</button>`;
+      }).join('');
+
+      // Difficulty buttons
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        const isAct = btn.dataset.diff === String(state.activeDiff);
+        btn.className = `diff-btn px-2 py-1 rounded-md text-xs font-semibold transition ${isAct ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-600'}`;
+      });
+
+      // Filter scenarios
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      const filtered = SCENARIOS.filter(s => {
+        const matchCat = state.activeCat === 'all' || s.cat === state.activeCat;
+        const matchDiff = state.activeDiff === 'all' || s.diff === Number(state.activeDiff);
+        const matchQ = !q || s.title.toLowerCase().includes(q) || s.wwjd.toLowerCase().includes(q) || s.catName.toLowerCase().includes(q) || s.ref.toLowerCase().includes(q);
+        return matchCat && matchDiff && matchQ;
+      });
+      const badgeEl = document.getElementById('scenario-count-badge');
+      if (badgeEl) badgeEl.textContent = `${filtered.length} / ${SCENARIOS.length}개`;
+
+      const listEl = document.getElementById('scenario-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-500 bg-white rounded-2xl border border-stone-200">선택한 조건에 해당하는 상황 항목이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => {
+        const pts = DIFFICULTY_POINTS[s.diff];
+        const stars = '★'.repeat(s.diff) + '☆'.repeat(5 - s.diff);
+        const diffColor = s.diff >= 4 ? 'bg-red-50 text-[#991B1B] border-red-200' : s.diff === 3 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-stone-100 text-slate-700 border-stone-200';
+        return `
+          <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${s.catName}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${diffColor}">${stars} (+${pts}점)</span>
+              </div>
+              <span class="text-[10px] text-slate-400 font-medium">${s.worldview}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">${s.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${s.wwjd}</p>
+            <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-2.5">
+              <p class="serif-kr text-xs red-letter leading-relaxed">${s.verse}</p>
+              <p class="text-[11px] text-slate-500 font-semibold mt-1 text-right">${s.ref}</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="openCheckModal('${s.id}', true)" class="flex-1 py-2.5 px-3 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold transition">
+                예수님처럼 순종 (+${pts}점)
+              </button>
+              <button onclick="openCheckModal('${s.id}', false)" class="py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-red-50 hover:text-[#991B1B] text-slate-700 text-xs font-semibold transition">
+                부합 못함 (${DIFFICULTY_PENALTIES[s.diff]}점)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrainingTab() {
+      const selDate = state.selectedTrainingDate || getDateStr(0);
+      const picker = document.getElementById('training-date-picker');
+      if (picker) {
+        picker.value = selDate;
+        picker.max = getDateStr(0);
+      }
+      const dayList = state.dailyTraining[selDate] || [];
+      const targets = state.dailyTargets || [];
+      document.getElementById('training-today-count').textContent = dayList.length;
+
+      const listEl = document.getElementById('training-list');
+      listEl.innerHTML = TRAININGS.map(t => {
+        const done = dayList.includes(t.id);
+        const isDaily = targets.includes(t.id);
+        return `
+          <div class="w-full rounded-2xl p-3.5 border transition flex items-center justify-between gap-2 ${done ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-white border-stone-200'}">
+            <button onclick="toggleTraining('${t.id}')" class="flex-1 text-left flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${done ? 'bg-amber-600 text-white' : 'bg-stone-100 text-slate-500'}">
+                <i data-lucide="${t.icon}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">${t.name}</div>
+                <div class="text-[11px] text-slate-500">${t.desc}</div>
+                ${t.linkUrl ? `<a href="${t.linkUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-red-50 text-[#991B1B] border border-red-200 text-[10px] font-bold hover:bg-red-100">${t.linkUrl.includes('youtube.com') ? '유튜브 ' : '사랑의교회 '}${t.linkLabel}</a>` : ''}
+              </div>
+            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleDailyTarget('${t.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${isDaily ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-100 text-slate-500 border-stone-200'}" title="매일 훈련 설정 토글">
+                ${isDaily ? '매일 ON' : '매일 OFF'}
+              </button>
+              <button onclick="toggleTraining('${t.id}')" class="w-7 h-7 rounded-full flex items-center justify-center border ${done ? 'bg-amber-600 border-amber-600 text-white' : 'border-stone-300 bg-white'}">
+                ${done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 14-day training frequency chart
+      const counts = TRAININGS.map(t => {
+        let cnt = 0;
+        for (let i = 0; i < 14; i++) {
+          const d = getDateStr(i);
+          if ((state.dailyTraining[d] || []).includes(t.id)) cnt++;
+        }
+        return cnt;
+      });
+
+      
+      
+      // Sync Sermon form
+      const sm = state.sermon || {};
+      const smPrevWrap = document.getElementById('sermon-preview-wrap');
+      const smPrevImg = document.getElementById('sermon-preview-img');
+      const smDecInp = document.getElementById('sermon-decision-input');
+      const smAppChk = document.getElementById('sermon-applied-check');
+      if (smPrevWrap && smPrevImg) {
+        if (sm.img) { smPrevImg.src = sm.img; smPrevWrap.classList.remove('hidden'); }
+        else { smPrevWrap.classList.add('hidden'); }
+      }
+      if (smDecInp && !smDecInp.value && sm.decision) smDecInp.value = sm.decision;
+      if (smAppChk) smAppChk.checked = !!sm.applied;
+
+      // Render QT List
+      const qtEl = document.getElementById('qt-list');
+      if (qtEl) {
+        const qts = state.qtLogs || [];
+        qtEl.innerHTML = qts.length === 0
+          ? '<p class="text-[11px] text-slate-400 text-center py-2">기록된 묵상 결단이 없습니다.</p>'
+          : qts.map(q => `
+            <div class="rounded-xl border p-2.5 ${q.applied ? 'bg-amber-50/70 border-amber-200' : 'bg-stone-50 border-stone-200'} flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-slate-400">${q.date} · +${10 + (q.applied ? 20 : 0)}점</div>
+                <p class="text-xs font-semibold text-slate-800 mt-0.5">${q.decision}</p>
+              </div>
+              <button onclick="toggleQtApplied('${q.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 ${q.applied ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">
+                ${q.applied ? '✓ 적용됨(+20)' : '적용 체크'}
+              </button>
+            </div>
+          `).join('');
+      }
+
+      // Render Evangelism Tae-sin-ja List
+      const evEl = document.getElementById('evangelism-list');
+      if (evEl) {
+        const evs = state.evangelisms || [];
+        evEl.innerHTML = evs.length === 0
+          ? '<p class="text-[11px] text-slate-400 text-center py-2">등록된 태신자가 없습니다.</p>'
+          : evs.map(ev => `
+            <div class="rounded-xl border border-stone-200 p-3 bg-stone-50/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-900">${ev.name}</span>
+                  <span class="text-[10px] text-slate-500 ml-1">(${ev.relation || '지인'})</span>
+                </div>
+                <span class="text-xs font-bold text-[#991B1B]">+${getEvangelismScore(ev).toLocaleString()}점</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1 text-[10px]">
+                <button onclick="toggleEvStage('${ev.id}','effort')" class="py-1 px-1 rounded border font-semibold ${ev.effort ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-stone-300'}">노력${ev.effortDate ? '<br>'+ev.effortDate.slice(5) : ''}</button>
+                <button onclick="toggleEvStage('${ev.id}','invite')" class="py-1 px-1 rounded border font-semibold ${ev.invite ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">초청${ev.inviteDate ? '<br>'+ev.inviteDate.slice(5) : ''}</button>
+                <button onclick="toggleEvStage('${ev.id}','reg')" class="py-1 px-1 rounded border font-semibold ${ev.reg ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">등록${ev.regDate ? '<br>'+ev.regDate.slice(5) : ''}</button>
+                <button onclick="toggleEvStage('${ev.id}','baptism')" class="py-1 px-1 rounded border font-semibold ${ev.baptism ? 'bg-[#991B1B] text-white border-[#991B1B]' : 'bg-white text-slate-600 border-stone-300'}">세례${ev.baptismDate ? '<br>'+ev.baptismDate.slice(5) : ''}</button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      const prList = state.prayers || [];
+      const ansCount = prList.filter(p => p.answered).length;
+      const prBadge = document.getElementById('prayer-stats-badge');
+      if (prBadge) prBadge.textContent = `${prList.length}건 중 ${ansCount}건 응답`;
+      const prEl = document.getElementById('prayer-list');
+      if (prEl) {
+        prEl.innerHTML = prList.length === 0
+          ? '<p class="text-[11px] text-slate-400 text-center py-3">아직 기록된 기도 제목이 없습니다.</p>'
+          : prList.map(p => `
+            <div class="rounded-xl border p-3 ${p.answered ? 'bg-emerald-50/60 border-emerald-200' : 'bg-stone-50/70 border-stone-200'} space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700">중보: ${p.target || '본인'}</span>
+                    <span class="text-[10px] text-slate-400">${p.date || ''}</span>
+                  </div>
+                  <div class="text-xs font-bold text-slate-900 mt-1">${p.title}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="togglePrayerAnswered('${p.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${p.answered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">
+                    ${p.answered ? '✓ 성취됨' : '기도 중'}
+                  </button>
+                  <button onclick="deletePrayer('${p.id}')" class="px-1.5 py-1 rounded-lg text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
+                </div>
+              </div>
+              ${p.content ? `<p class="text-[11px] text-slate-600 leading-relaxed">${p.content}</p>` : ''}
+            </div>
+          `).join('');
+      }
+
+      const intDateEl = document.getElementById('int-date');
+      if (intDateEl && !intDateEl.value) intDateEl.value = getDateStr(0);
+      const intEl = document.getElementById('intensive-training-list');
+      if (intEl) {
+        const logs = state.intensiveLogs || [];
+        intEl.innerHTML = logs.length === 0
+          ? '<p class="text-[11px] text-slate-400 text-center py-3">아직 등록된 집중 훈련이 없습니다.</p>'
+          : logs.map(it => `
+            <div class="rounded-xl border border-stone-200 p-3 bg-stone-50/70 flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-50 text-[#991B1B]">${it.itemName}</span>
+                  <span class="text-[10px] text-slate-500">${it.period || ''} · ${it.date || ''}</span>
+                </div>
+                <div class="text-xs font-bold text-slate-900 mt-1">${it.title}</div>
+                ${it.content ? `<div class="text-[11px] text-slate-600 mt-0.5">${it.content}</div>` : ''}
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="text-xs font-bold text-amber-700">+${it.score}점</span>
+                <div class="flex gap-1">
+                  <button onclick="editIntensive('${it.id}')" class="text-[10px] px-2 py-0.5 rounded bg-white border border-stone-300 text-slate-600 hover:text-slate-900">수정</button>
+                  <button onclick="deleteIntensive('${it.id}')" class="text-[10px] px-2 py-0.5 rounded bg-white border border-red-200 text-[#991B1B] hover:bg-red-50">삭제</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      const ctx = document.getElementById('trainingFreqChart').getContext('2d');
+      if (charts.training) charts.training.destroy();
+      charts.training = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: TRAININGS.map(t => t.name),
+          datasets: [{
+            label: '최근 14일 실천 일수',
+            data: counts,
+            backgroundColor: '#D97706',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 14, ticks: { stepSize: 2, font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderResearchTab() {
+      // 1. Category weakness analysis
+      const cats = CATEGORIES.filter(c => c.id !== 'all');
+      const curLv = getCurrentLevel(getTotalScore());
+      const activeLvNum = state.baseLevel > 0 ? Math.max(state.baseLevel, curLv.level) : curLv.level;
+      const pPeriod = state.pillarPeriod || 'all';
+      const cutoffDays = pPeriod === 'week' ? 6 : pPeriod === 'month' ? 29 : pPeriod === 'year' ? 364 : 99999;
+      const pCutoff = getDateStr(cutoffDays);
+
+      document.querySelectorAll('.p-period-btn').forEach(b => {
+        const act = b.dataset.period === pPeriod;
+        b.className = `p-period-btn flex-1 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-600'}`;
+      });
+
+      const basePct = pPeriod === 'all' ? Math.min(90, activeLvNum * 10) : 0;
+      const catStats = cats.map(c => {
+        const items = state.checks.filter(ch => ch.cat === c.id && (pPeriod === 'all' || ch.date >= pCutoff));
+        const total = items.length;
+        const obeyed = items.filter(ch => ch.obeyed).length;
+        let rate = 0;
+        if (pPeriod === 'all') {
+          const netPts = items.reduce((acc, ch) => acc + (ch.points || 0), 0);
+          // Realistic long-term scale: 100 pts -> +0.4% (25,000 pts -> +100%)
+          rate = Number(Math.min(100, Math.max(0, basePct + (netPts / 250))).toFixed(2));
+        } else {
+          rate = total > 0 ? Math.round((obeyed / total) * 100) : 0;
+        }
+        return { ...c, total, obeyed, rate };
+      });
+
+      const validCats = catStats.filter(c => c.total > 0);
+      const weakest = validCats.length > 0
+        ? validCats.reduce((min, cur) => (cur.rate < min.rate ? cur : min), validCats[0])
+        : catStats[0];
+
+      document.getElementById('weakness-badge').textContent = validCats.length > 0 ? `취약: ${weakest.name} (${weakest.rate}%)` : '데이터 대기 중';
+
+      const radarCtx = document.getElementById('categoryRadarChart').getContext('2d');
+      if (charts.radar) charts.radar.destroy();
+      charts.radar = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: catStats.map(c => c.name),
+          datasets: [{
+            label: '영역별 순종률 (%)',
+            data: catStats.map(c => c.rate),
+            backgroundColor: 'rgba(153, 27, 27, 0.16)',
+            borderColor: '#991B1B',
+            borderWidth: 2,
+            pointBackgroundColor: '#991B1B'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+
+      // Weakness focused training card
+      const weakScenarios = SCENARIOS.filter(s => s.cat === weakest.id);
+      const focusSc = weakScenarios[weakScenarios.length - 1] || SCENARIOS[0];
+      document.getElementById('weakness-training-card').innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-bold text-[#991B1B]">맞춤 트레이닝 처방: ${weakest.name}</span>
+          <button onclick="jumpToCategory('${weakest.id}')" class="text-[11px] font-semibold underline text-[#991B1B]">삶 기록하러 가기 →</button>
+        </div>
+        <p class="text-xs text-slate-700 leading-relaxed mb-2">
+          현재 <strong>${weakest.name}</strong> 영역의 순종률이 <strong>${weakest.rate}%</strong>(${weakest.obeyed}/${weakest.total}건)로 가장 낮습니다. 오늘 이 영역의 말씀을 깊이 붙들고 도전해 보세요.
+        </p>
+        <div class="bg-white rounded-lg p-2.5 border border-red-200/70">
+          <p class="serif-kr text-xs red-letter">${focusSc.verse} <span class="text-slate-500 font-sans">(${focusSc.ref})</span></p>
+          <p class="text-[11px] text-slate-700 mt-1 font-medium">실천 미션: ${focusSc.title}</p>
+        </div>
+      `;
+
+      // 1-B. 12-Training 12-gon Radar Chart
+      const today = getDateStr(0);
+      const trDates = Object.keys(state.dailyTraining || {});
+      const tPeriod = state.trainingPeriod || 'all';
+      const tCutoffDays = tPeriod === 'week' ? 6 : tPeriod === 'month' ? 29 : tPeriod === 'year' ? 364 : 99999;
+      const tCutoff = getDateStr(tCutoffDays);
+
+      document.querySelectorAll('.t-period-btn').forEach(b => {
+        const act = b.dataset.period === tPeriod;
+        b.className = `t-period-btn flex-1 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-600'}`;
+      });
+
+      const trBasePct = tPeriod === 'all' ? Math.min(90, activeLvNum * 10) : 0;
+      const trScores = TRAININGS.map(t => {
+        let rawPts = 0;
+        const isDaily = (state.dailyTargets || []).includes(t.id);
+        trDates.filter(d => tPeriod === 'all' || d >= tCutoff).forEach(d => {
+          const done = (state.dailyTraining[d] || []).includes(t.id);
+          if (done) rawPts += getTrainingPts(t.id);
+          else if (d < today && isDaily) rawPts -= 0.1;
+        });
+        if (t.id === 'worship' && state.sermon) {
+          if (state.sermon.decision) rawPts += 20;
+          if (state.sermon.applied) rawPts += 30;
+        }
+        if (t.id === 'qt') (state.qtLogs || []).forEach(q => { rawPts += 10 + (q.applied ? 20 : 0); });
+        if (t.id === 'prayer') (state.prayers || []).forEach(p => { rawPts += 10 + (p.answered ? 100 : 0); });
+        if (t.id === 'evangelism') (state.evangelisms || []).forEach(ev => { rawPts += getEvangelismScore(ev); });
+        if (t.id === 'fellowship') rawPts += (state.fellowshipBonus || 0);
+        (state.intensiveLogs || []).filter(il => il.itemId === t.id && (tPeriod === 'all' || il.date >= tCutoff)).forEach(il => {
+          rawPts += (Number(il.score) || 0);
+        });
+        // In 'all' mode, scale on 0-100% starting at Lv*10% (e.g. Lv.6=60%), 1pt -> +0.01%, 100pt -> +1%
+        const displayVal = tPeriod === 'all'
+          ? Number(Math.min(100, Math.max(0, trBasePct + (rawPts * 0.01))).toFixed(2))
+          : Number(Math.max(0, rawPts).toFixed(1));
+        return { id: t.id, name: t.name, rawPts: Number(rawPts.toFixed(1)), score: displayVal };
+      });
+      const minTr = trScores.reduce((min, cur) => cur.rawPts < min.rawPts ? cur : min, trScores[0]);
+      const twBadge = document.getElementById('training-weakness-badge');
+      if (twBadge) twBadge.textContent = `취약: ${minTr.name} (${minTr.rawPts}점)`;
+
+      const trRadarCtx = document.getElementById('trainingRadarChart').getContext('2d');
+      if (charts.trainingRadar) charts.trainingRadar.destroy();
+      charts.trainingRadar = new Chart(trRadarCtx, {
+        type: 'radar',
+        data: {
+          labels: trScores.map(t => t.name),
+          datasets: [{
+            label: tPeriod === 'all' ? '훈련 균형도 (%)' : '기간 내 훈련 점수',
+            data: trScores.map(t => t.score),
+            backgroundColor: 'rgba(217, 119, 6, 0.18)',
+            borderColor: '#D97706',
+            borderWidth: 2,
+            pointBackgroundColor: '#D97706'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: tPeriod === 'all'
+              ? { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 10, weight: '600' } } }
+              : { beginAtZero: true, ticks: { font: { size: 9 } }, pointLabels: { font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
+
+      // 2. Correlation Research: Daily Training count vs Daily Coram Deo Score
+      const dayPoints = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = getDateStr(i);
+        const trCount = (state.dailyTraining[d] || []).length;
+        const dayScore = state.checks.filter(c => c.date === d).reduce((s, c) => s + c.points, 0);
+        dayPoints.push({ x: trCount, y: dayScore, date: d });
+      }
+
+      const r = pearsonCorrelation(dayPoints.map(p => p.x), dayPoints.map(p => p.y));
+      const rFixed = isNaN(r) ? '0.00' : r.toFixed(2);
+      document.getElementById('corr-r-badge').textContent = `r = ${rFixed}`;
+
+      const corrCtx = document.getElementById('correlationChart').getContext('2d');
+      if (charts.corr) charts.corr.destroy();
+      charts.corr = new Chart(corrCtx, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: '일별 (훈련 수, 제자도 점수)',
+            data: dayPoints,
+            backgroundColor: '#B45309',
+            pointRadius: 6,
+            pointHoverRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.raw.date}: 훈련 ${ctx.raw.x}개 · 순종 ${ctx.raw.y}점`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '일일 영적 훈련 개수', font: { size: 10 } }, min: 0, max: 12, ticks: { stepSize: 2, font: { size: 10 } } },
+            y: { title: { display: true, text: '일일 코람데오 점수', font: { size: 10 } }, beginAtZero: true, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      const insightEl = document.getElementById('correlation-insight');
+      if (r >= 0.5) {
+        insightEl.innerHTML = `<strong>강한 양의 상관관계 (r=${rFixed}):</strong> 영적 훈련을 충실히 행한 날에 실제 삶 속 코람데오 순종 점수도 뚜렷하게 높았습니다. 훈련이 형식에 머물지 않고 품성과 선택의 동력으로 연결되고 있습니다.`;
+      } else if (r >= 0.2) {
+        insightEl.innerHTML = `<strong>완만한 양의 상관관계 (r=${rFixed}):</strong> 훈련량이 늘어날수록 제자도 점수가 다소 높아지는 경향이 있으나, 일부 날에는 훈련과 삶의 적용 사이에 간극이 보입니다.`;
+      } else {
+        insightEl.innerHTML = `<strong>낮은 상관관계 (r=${rFixed}):</strong> 현재 데이터에서는 훈련량과 실제 삶의 순종 사이에 뚜렷한 비례가 나타나지 않았습니다. 단순 종교적 습관을 넘어 '말씀 묵상(QT)과 기도'의 질을 점검해 보세요.`;
+      }
+
+      // Per-training high-difficulty (diff >= 3) obedience comparison
+      const impactList = document.getElementById('training-impact-list');
+      const keyTrainings = ['qt', 'prayer', 'bible', 'worship'];
+      impactList.innerHTML = keyTrainings.map(tid => {
+        const tObj = TRAININGS.find(t => t.id === tid);
+        const withTr = state.checks.filter(c => c.diff >= 3 && (state.dailyTraining[c.date] || []).includes(tid));
+        const withoutTr = state.checks.filter(c => c.diff >= 3 && !(state.dailyTraining[c.date] || []).includes(tid));
+        const rateWith = withTr.length ? Math.round((withTr.filter(c => c.obeyed).length / withTr.length) * 100) : 0;
+        const rateWithout = withoutTr.length ? Math.round((withoutTr.filter(c => c.obeyed).length / withoutTr.length) * 100) : 0;
+        const diffPct = rateWith - rateWithout;
+        return `
+          <div class="flex items-center justify-between text-xs bg-stone-50 rounded-xl px-3 py-2">
+            <span class="font-semibold text-slate-800">${tObj.name} 실천일 vs 미실천일</span>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-500">${rateWith}% vs ${rateWithout}%</span>
+              <span class="font-bold px-1.5 py-0.5 rounded ${diffPct >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${diffPct >= 0 ? '+' : ''}${diffPct}%p</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLevelsTab() {
+      const total = getTotalScore();
+      const cur = getCurrentLevel(total);
+      const nextLv = LEVELS.find(l => l.level === cur.level + 1);
+      const jTitle = document.getElementById('journey-current-title');
+      const jGoal = document.getElementById('journey-next-goal');
+      if (jTitle) jTitle.textContent = `${cur.emoji} Lv.${cur.level} ${cur.name} (${total.toLocaleString()}점)`;
+      if (jGoal) jGoal.textContent = nextLv ? `다음 단계인 Lv.${nextLv.level} ${nextLv.name}(${nextLv.min.toLocaleString()}점)까지 ${(nextLv.min - total).toLocaleString()}점 남았습니다.` : '최고 단계인 주님 닮은 참 제자에 도달하셨습니다!';
+      const lvSel = document.getElementById('start-level-select');
+      if (lvSel) lvSel.value = String(state.baseLevel || 0);
+
+      renderFriendsAndFeed();
+
+      document.getElementById('levels-roadmap').innerHTML = LEVELS.map(l => {
+        const isCurrent = l.level === cur.level;
+        const isPassed = total >= l.min && !isCurrent;
+        return `
+          <div class="rounded-xl p-3 border transition flex items-start gap-3 ${isCurrent ? 'bg-red-50/70 border-[#991B1B] shadow-sm' : isPassed ? 'bg-stone-50 border-stone-200' : 'bg-white border-stone-200 opacity-75'}">
+            <div class="text-xl mt-0.5">${l.emoji}</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold ${isCurrent ? 'text-[#991B1B]' : 'text-slate-900'}">Lv.${l.level} ${l.name}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${l.min.toLocaleString()}점+ · ${l.period}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${l.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sorted = [...state.checks].reverse();
+      document.getElementById('history-total-count').textContent = `${sorted.length}건`;
+      const logEl = document.getElementById('history-log-list');
+      if (sorted.length === 0) {
+        logEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">아직 기록된 코람데오 체크가 없습니다.</p>`;
+        return;
+      }
+      logEl.innerHTML = sorted.slice(0, 30).map(c => `
+        <div class="rounded-xl border border-stone-200 p-2.5 bg-stone-50/60 flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.obeyed ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-slate-700'}">${c.obeyed ? '순종' : '회개·다짐'}</span>
+              <span class="text-[10px] text-slate-500">${c.date} · ${c.catName} · ★${c.diff}</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-800 mt-1">${c.title}</p>
+            ${c.note ? `<p class="text-[11px] text-slate-500 mt-0.5">“${c.note}”</p>` : ''}
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="text-xs font-bold ${c.points > 0 ? 'text-emerald-700' : 'text-[#991B1B]'}">${c.points > 0 ? '+' : ''}${c.points}점</span>
+            <button onclick="openShareModal('${c.uid}')" class="text-[10px] px-2 py-0.5 rounded-md bg-white border border-stone-300 text-slate-600 hover:text-[#991B1B] font-semibold">SNS 공유</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderHeaderAndHome();
+      renderCheckTab();
+      renderTrainingTab();
+      renderResearchTab();
+      renderLevelsTab();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // --- 5. INTERACTIONS ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.classList.toggle('text-[#991B1B]', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+      if (tabName === 'research') renderResearchTab();
+      if (tabName === 'training') renderTrainingTab();
+      if (tabName === 'home') renderHeaderAndHome();
+    }
+
+    window.jumpToCategory = function(catId) {
+      state.activeCat = catId;
+      saveState();
+      renderCheckTab();
+      switchTab('check');
+    };
+
+    window.openCheckModal = function(scenarioId, obeyed) {
+      const sc = SCENARIOS.find(s => s.id === scenarioId);
+      if (!sc) return;
+      pendingModalAction = { sc, obeyed };
+      document.getElementById('modal-title').textContent = obeyed ? `코람데오 순종 (+${DIFFICULTY_POINTS[sc.diff]}점)` : `코람데오 성찰·회개 (${DIFFICULTY_PENALTIES[sc.diff]}점)`;
+      document.getElementById('modal-subtitle').textContent = sc.title;
+      document.getElementById('modal-note').value = '';
+      const modal = document.getElementById('reflection-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function closeModal() {
+      const modal = document.getElementById('reflection-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    window.toggleTraining = function(trainingId) {
+      const selDate = state.selectedTrainingDate || getDateStr(0);
+      if (!state.dailyTraining[selDate]) state.dailyTraining[selDate] = [];
+      const idx = state.dailyTraining[selDate].indexOf(trainingId);
+      if (idx >= 0) {
+        state.dailyTraining[selDate].splice(idx, 1);
+        showToast(`${selDate} 훈련 체크를 해제했습니다.`);
+      } else {
+        state.dailyTraining[selDate].push(trainingId);
+        showToast(`${selDate} 영적 훈련을 기록했습니다 (+1점).`);
+      }
+      saveState();
+      renderAll();
+    };
+
+    window.toggleDailyTarget = function(trainingId) {
+      if (!Array.isArray(state.dailyTargets)) state.dailyTargets = [];
+      const idx = state.dailyTargets.indexOf(trainingId);
+      if (idx >= 0) {
+        state.dailyTargets.splice(idx, 1);
+        showToast('매일 훈련 설정을 해제했습니다 (미체크 감점 없음).');
+      } else {
+        state.dailyTargets.push(trainingId);
+        showToast('매일 훈련으로 설정했습니다 (미체크 시 -0.1점).');
+      }
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById('training-date-picker').addEventListener('change', (e) => {
+      if (e.target.value) {
+        state.selectedTrainingDate = e.target.value;
+        saveState();
+        renderTrainingTab();
+      }
+    });
+
+    document.getElementById('btn-manual-training-penalty').addEventListener('click', () => {
+      state.manualTrainingPenalty = Number(((state.manualTrainingPenalty || 0) + 0.1).toFixed(1));
+      saveState();
+      renderAll();
+      showToast('스스로 성찰 감점(-0.1점)이 반영되었습니다.');
+    });
+
+    document.getElementById('start-level-select').addEventListener('change', (e) => {
+      state.baseLevel = Number(e.target.value) || 0;
+      saveState();
+      renderAll();
+      showToast(state.baseLevel ? `Lv.${state.baseLevel} 단계부터 여정을 이어갑니다.` : '누적 점수 기준 자동 단계로 설정되었습니다.');
+    });
+
+    // Event Listeners
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    });
+
+    document.getElementById('btn-next-verse').addEventListener('click', () => {
+      const todayNum = Number(getDateStr(0).replace(/-/g, ''));
+      const curIdx = state.verseIdx === null || state.verseIdx === undefined ? (todayNum % VERSES.length) : state.verseIdx;
+      state.verseIdx = (curIdx + 1) % VERSES.length;
+      saveState();
+      renderHeaderAndHome();
+    });
+
+    document.getElementById('check-category-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-chip');
+      if (!btn) return;
+      state.activeCat = btn.dataset.cat;
+      saveState();
+      renderCheckTab();
+    });
+
+    document.getElementById('check-difficulty-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.diff-btn');
+      if (!btn) return;
+      state.activeDiff = btn.dataset.diff;
+      saveState();
+      renderCheckTab();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      if (!pendingModalAction) return;
+      const { sc, obeyed } = pendingModalAction;
+      const note = document.getElementById('modal-note').value.trim();
+      const pts = obeyed ? DIFFICULTY_POINTS[sc.diff] : DIFFICULTY_PENALTIES[sc.diff];
+      state.checks.push({
+        uid: `chk_${Date.now()}`,
+        scenarioId: sc.id,
+        cat: sc.cat,
+        catName: sc.catName,
+        diff: sc.diff,
+        title: sc.title,
+        obeyed,
+        points: pts,
+        date: getDateStr(0),
+        note
+      });
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(obeyed ? `코람데오 순종 완료! +${pts}점` : `정직한 성찰이 기록되었습니다. (${pts}점)`);
+    });
+
+    document.getElementById('btn-reset-zero').addEventListener('click', () => {
+      state = createEmptyState();
+      saveState();
+      renderAll();
+      showToast('0점부터 새롭게 시작합니다.');
+    });
+
+    document.getElementById('btn-restore-sample').addEventListener('click', () => {
+      state = createSampleState();
+      saveState();
+      renderAll();
+      showToast('14일 샘플 데이터를 복원했습니다.');
+    });
+
+    function openAuthModal() {
+      const box = document.getElementById('auth-current-box');
+      if (currentUser && currentUser.provider !== 'guest') {
+        box.classList.remove('hidden');
+        const pMap = { kakao: '카카오톡 연동 계정', naver: '네이버 연동 계정', google: 'Google 연동 계정' };
+        document.getElementById('auth-current-provider').textContent = pMap[currentUser.provider] || '연동 계정';
+        document.getElementById('auth-current-name').textContent = currentUser.name;
+      } else {
+        box.classList.add('hidden');
+      }
+      const m = document.getElementById('auth-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const m = document.getElementById('auth-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    window.loginWithProvider = function(provider) {
+      const inputName = document.getElementById('auth-nickname').value.trim();
+      const defaultNames = { kakao: '카카오 제자', naver: '네이버 제자', google: '구글 제자' };
+      const name = inputName || defaultNames[provider] || '제자';
+      currentUser = { provider, name, uid: `${provider}_${name}` };
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser)); } catch (e) {}
+      state = loadState();
+      closeAuthModal();
+      renderAll();
+      showToast(`${name}님 계정으로 연결되었습니다.`);
+    };
+
+    document.getElementById('btn-auth').addEventListener('click', openAuthModal);
+    document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      if (sbClient) { try { await sbClient.auth.signOut(); } catch (e) {} }
+      sbUser = null;
+      currentUser = { provider: 'guest', name: '게스트', uid: 'guest' };
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser)); } catch (e) {}
+      state = loadState();
+      closeAuthModal();
+      renderAll();
+      showToast('게스트 모드로 전환되었습니다.');
+    });
+
+    
+    window.addIntensiveTraining = function(id) {
+      if (!state.intensiveTraining) state.intensiveTraining = { short_mission: 0, retreat: 0, program: 0 };
+      state.intensiveTraining[id] = (state.intensiveTraining[id] || 0) + 1;
+      saveState();
+      renderTrainingTab();
+      showToast('집중 훈련 참여가 기록되었습니다.');
+    };
+
+    window.openLevelGuideModal = function() {
+      const total = getTotalScore();
+      const cur = getCurrentLevel(total);
+      const body = document.getElementById('level-guide-body');
+      body.innerHTML = LEVELS.map(l => {
+        const isCur = l.level === cur.level;
+        const rangeStr = l.level === 9 ? `${l.min.toLocaleString()}점 이상` : `${l.min.toLocaleString()} ~ ${l.max.toLocaleString()}점`;
+        return `
+          <div class="rounded-xl p-3 border ${isCur ? 'bg-red-50 border-[#991B1B]' : 'bg-stone-50 border-stone-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold ${isCur ? 'text-[#991B1B]' : 'text-slate-900'}">${l.emoji} Lv.${l.level} ${l.name} ${isCur ? '(현재)' : ''}</span>
+              <span class="text-[11px] font-bold text-amber-700">${rangeStr} (${l.period})</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${l.desc}</p>
+          </div>
+        `;
+      }).join('');
+      const m = document.getElementById('level-guide-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('level-guide-close').addEventListener('click', () => {
+      const m = document.getElementById('level-guide-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    function renderFriendsAndFeed() {
+      const bonusEl = document.getElementById('fellowship-bonus-score');
+      if (bonusEl) bonusEl.textContent = (state.fellowshipBonus || 0).toFixed(1);
+
+      const friends = state.friends || [];
+      const fCount = document.getElementById('friends-count');
+      if (fCount) fCount.textContent = friends.length;
+
+      const fList = document.getElementById('my-friends-list');
+      if (fList) {
+        fList.innerHTML = friends.length === 0
+          ? '<span class="text-[11px] text-slate-400">아직 맺은 동행이 없습니다. 위에서 동행을 찾아보세요.</span>'
+          : friends.map(f => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 text-slate-700 text-[11px] font-semibold">${f.name} <span class="text-[10px] text-slate-400">(${f.level.split(' ')[0]})</span></span>`).join('');
+      }
+
+      const feedEl = document.getElementById('shared-feed-list');
+      if (feedEl) {
+        const posts = state.sharedPosts || [];
+        feedEl.innerHTML = posts.length === 0
+          ? '<p class="text-xs text-slate-400 text-center py-4">아직 공유된 기록이 없습니다. 아래 기록에서 SNS 공유를 눌러보세요.</p>'
+          : posts.map(p => `
+            <div class="rounded-xl border border-stone-200 p-3 bg-[#FAF8F5] space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-800">${p.authorName} · <span class="font-normal text-slate-500">${p.date}</span></span>
+                <div class="flex items-center gap-1">
+                  <button onclick="likeSharedPost('${p.id}', false)" class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold transition ${p.likedByMe ? 'bg-[#991B1B] text-white' : 'bg-white border border-stone-300 text-slate-700 hover:border-[#991B1B]'}">
+                    ❤️ ${p.likes}
+                  </button>
+                  <button onclick="likeSharedPost('${p.id}', true)" class="px-2 py-1 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                    +동행 좋아요 (+1점)
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs font-semibold text-slate-900">${p.title}</p>
+              ${p.note ? `<p class="text-[11px] text-slate-600">“${p.note}”</p>` : ''}
+            </div>
+          `).join('');
+      }
+    }
+
+    document.getElementById('btn-search-friend').addEventListener('click', () => {
+      const q = document.getElementById('friend-search-input').value.trim().toLowerCase();
+      const matches = SAMPLE_FRIENDS.filter(f => !q || f.name.toLowerCase().includes(q));
+      const resEl = document.getElementById('friend-search-results');
+      if (matches.length === 0) {
+        resEl.innerHTML = '<p class="text-[11px] text-slate-400 py-1">검색된 동행이 없습니다.</p>';
+        return;
+      }
+      resEl.innerHTML = matches.map(f => {
+        const already = (state.friends || []).some(mf => mf.uid === f.uid);
+        return `
+          <div class="flex items-center justify-between rounded-xl bg-stone-50 border border-stone-200 px-3 py-2">
+            <div>
+              <span class="text-xs font-bold text-slate-800">${f.name}</span>
+              <span class="text-[10px] text-slate-500 ml-1">${f.level}</span>
+            </div>
+            <button onclick="addFriend('${f.uid}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${already ? 'bg-stone-200 text-slate-500' : 'bg-[#991B1B] text-white'}" ${already ? 'disabled' : ''}>
+              ${already ? '동행 중' : '동행 맺기'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    });
+
+    window.addFriend = function(uid) {
+      const f = SAMPLE_FRIENDS.find(x => x.uid === uid);
+      if (!f) return;
+      if (!state.friends) state.friends = [];
+      if (!state.friends.some(x => x.uid === uid)) {
+        state.friends.push(f);
+        saveState();
+        renderFriendsAndFeed();
+        document.getElementById('btn-search-friend').click();
+        showToast(`${f.name}님과 믿음의 동행을 맺었습니다!`);
+      }
+    };
+
+    let pendingShareCheck = null;
+    window.openShareModal = function(uid) {
+      const c = state.checks.find(x => x.uid === uid);
+      if (!c) return;
+      pendingShareCheck = c;
+      document.getElementById('share-preview-box').innerHTML = `
+        <div class="font-bold text-slate-900 mb-1">[Coram Deo 오늘의 성찰]</div>
+        <div>${c.title}</div>
+        ${c.note ? `<div class="mt-1 text-slate-600">“${c.note}”</div>` : ''}
+      `;
+      const m = document.getElementById('share-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    document.getElementById('share-modal-close').addEventListener('click', () => {
+      const m = document.getElementById('share-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      pendingShareCheck = null;
+    });
+
+    window.executeShare = function(channel) {
+      if (!pendingShareCheck) return;
+      const c = pendingShareCheck;
+      const shareText = `[Coram Deo] ${c.title}${c.note ? ' - ' + c.note : ''}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (e) {}
+
+      if (!state.sharedPosts) state.sharedPosts = [];
+      state.sharedPosts.unshift({
+        id: `post_${Date.now()}`,
+        authorUid: currentUser.uid,
+        authorName: currentUser.name === '게스트' ? '나' : currentUser.name,
+        date: c.date,
+        title: c.title,
+        note: c.note,
+        likes: 0,
+        likedByMe: false
+      });
+      saveState();
+      const m = document.getElementById('share-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      pendingShareCheck = null;
+      renderAll();
+      const chNames = { kakao: '카카오톡', insta: '인스타그램', band: '네이버', link: '초대 링크' };
+      showToast(`${chNames[channel] || 'SNS'} 공유 완료! 교제 피드에 게시되었습니다.`);
+    };
+
+    window.likeSharedPost = function(postId, asFriend) {
+      const p = (state.sharedPosts || []).find(x => x.id === postId);
+      if (!p) return;
+      if (!asFriend && p.likedByMe) {
+        showToast('이미 좋아요를 누른 게시물입니다.');
+        return;
+      }
+      if (!asFriend) p.likedByMe = true;
+      p.likes += 1;
+      state.fellowshipBonus = Number(((state.fellowshipBonus || 0) + 1).toFixed(1));
+      saveState();
+      renderAll();
+      const friendName = (state.friends && state.friends.length) ? state.friends[p.likes % state.friends.length].name : '동행';
+      showToast(asFriend ? `${friendName}님이 좋아요를 눌러 교제 점수 +1점 상승!` : '좋아요 반영! 교제 점수 +1점 상승!');
+    };
+
+    document.getElementById('scenario-search').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderCheckTab();
+    });
+
+    
+    // --- 4-PILLAR CORAM DEO SMART MATCHING ENGINE ---
+    const PILLAR_INFO = {
+      up: {
+        name: '1. 하나님',
+        verse: '“네 마음을 다하고 목숨을 다하고 뜻을 다하여 주 너의 하나님을 사랑하라” (마태복음 22:37)',
+        defaultVirtue: '신뢰 · 평안 · 예배',
+        defaultSin: '불신 · 염려 · 외식'
+      },
+      side: {
+        name: '4. 이웃',
+        verse: '“그러므로 무엇이든지 남에게 대접을 받고자 하는 대로 너희도 남을 대접하라” (마태복음 7:12)',
+        defaultVirtue: '사랑 · 양선 · 용서',
+        defaultSin: '무자비 · 분노 · 비방'
+      },
+      in: {
+        name: '3. 마음',
+        verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라 이에서 지나는 것은 악으로부터 나느니라” (마태복음 5:37)',
+        defaultVirtue: '정직 · 온유 · 절제',
+        defaultSin: '교만 · 탐욕 · 거짓'
+      },
+      front: {
+        name: '2. 사명',
+        verse: '“그런즉 너희는 먼저 그의 나라와 그의 의를 구하라” (마태복음 6:33)',
+        defaultVirtue: '충성 · 섬김 · 깨어있음',
+        defaultSin: '영적 나태 · 타협'
+      }
+    };
+
+    // Extensive domain dictionary covering everyday relationships, emotions, ethics, money, speech, faith
+    const BEHAVIOR_RULES = [
+      { keys: ['짜증', '화냄', '화냈', '성질', '버럭', '욱', '분노', '혈기', '소리질'], cat: 'side', sin: '분노·무자비', virtue: '온유·양선', diff: 2, polarity: 'neg', verse: '“노하는 자는 심판을 받게 되고 형제를 대하여 라가라 하는 자는 공회에 잡혀가게 되고” (마태복음 5:22)' },
+      { keys: ['뒷담화', '험담', '욕', '비난', '정죄', '흉봄', '이간', '수군'], cat: 'side', sin: '비방·이간', virtue: '사랑·화평', diff: 3, polarity: 'neg', verse: '“비판을 받지 아니하려거든 비판하지 말라” (마태복음 7:1)' },
+      { keys: ['미워', '증오', '용서 못', '원망', '복수', '앙심', '무시', '냉대', '왕따'], cat: 'side', sin: '무자비·미움', virtue: '용서·긍휼', diff: 4, polarity: 'neg', verse: '“너희가 사람의 잘못을 용서하지 아니하면 너희 아버지께서도 너희 잘못을 용서하지 아니하시리라” (마태복음 6:15)' },
+      { keys: ['용서', '화해', '사과', '품어', '안아', '위로', '축복', '양보', '배려', '친절', '웃어'], cat: 'side', sin: '무자비', virtue: '사랑·양선·긍휼', diff: 3, polarity: 'pos', verse: '“일곱 번뿐 아니라 일곱 번을 일흔 번까지라도 할지니라” (마태복음 18:22)' },
+      { keys: ['도와', '도움', '구제', '기부', '나눔', '베풀', '대접', '봉사', '청소', '설거지', '섬김', '섬겼'], cat: 'side', sin: '이기심', virtue: '자비·양선·섬김', diff: 2, polarity: 'pos', verse: '“지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라” (마태복음 25:40)' },
+      { keys: ['거짓말', '속임', '속였', '변명', '과장', '위선', '척했', '생색', '외식'], cat: 'in', sin: '거짓·외식', virtue: '정직·진실', diff: 3, polarity: 'neg', verse: '“오직 너희 말은 옳다 옳다, 아니라 아니라 하라” (마태복음 5:37)' },
+      { keys: ['훔', '도둑', '횡령', '탈세', '편법', '무단', '공짜', '욕심', '탐욕', '사기', '과소비', '충동구매', '질투', '시기'], cat: 'in', sin: '탐욕·부정직', virtue: '청지기·절제·자족', diff: 3, polarity: 'neg', verse: '“삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라” (누가복음 12:15)' },
+      { keys: ['음란', '야한', '정욕', '음욕', '바람', '불건전', '유흥'], cat: 'in', sin: '음란·정욕', virtue: '청결·절제', diff: 4, polarity: 'neg', verse: '“마음이 청결한 자는 복이 있나니 그들이 하나님을 볼 것임이요” (마태복음 5:8)' },
+      { keys: ['교만', '자랑', '우월', '잘난', '거만', '고집', '자존심'], cat: 'in', sin: '교만', virtue: '겸손·온유', diff: 3, polarity: 'neg', verse: '“누구든지 자기를 높이는 자는 낮아지고 누구든지 자기를 낮추는 자는 높아지리라” (마태복음 23:12)' },
+      { keys: ['정직', '솔직', '인정', '돌려줌', '돌려주', '절제', '참고', '참았', '금식', '청결', '겸손'], cat: 'in', sin: '거짓·교만', virtue: '정직·온유·절제', diff: 3, polarity: 'pos', verse: '“네 마음을 다하고 목숨을 다하고 뜻을 다하여 주 너의 하나님을 사랑하라” (마태복음 22:37)' },
+      { keys: ['불안', '염려', '걱정', '두려', '우울', '의심', '불신', '원망'], cat: 'up', sin: '불신·염려', virtue: '신뢰·평안', diff: 2, polarity: 'neg', verse: '“너희는 마음에 근심하지도 말고 두려워하지도 말라” (요한복음 14:27)' },
+      { keys: ['기도', '예배', '찬양', '묵상', '감사', '맡김', '평안', '신뢰', '순종'], cat: 'up', sin: '불신', virtue: '신뢰·희락·평안', diff: 2, polarity: 'pos', verse: '“평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라” (요한복음 14:27)' },
+      { keys: ['게으', '나태', '미룸', '안일', '스마트폰', '유튜브', '게임', '시간 낭비', '타협', '예배 빠'], cat: 'front', sin: '영적 나태·타협', virtue: '충성·깨어있음', diff: 2, polarity: 'neg', verse: '“그러므로 깨어 있으라 어느 날에 너희 주가 임할는지 너희가 알지 못함이니라” (마태복음 24:42)' },
+      { keys: ['전도', '복음', '선교', '증거', '간증', '양육', '제자', '깨어', '헌신', '사명', '손해'], cat: 'front', sin: '타협', virtue: '충성·증인·사명', diff: 4, polarity: 'pos', verse: '“너희는 가서 모든 민족을 제자로 삼아... 세상 끝날까지 너희와 항상 함께 있으리라” (마태복음 28:19-20)' }
+    ];
+
+    const OVERCOME_MARKERS = ['참', '안 ', '않', '거절', '이겼', '이김', '기도했', '회개', '용서', '고백', '돌려', '멈췄', '끄고', '피했'];
+
+    function analyzeFreeAction(text) {
+      const t = text.trim();
+      let matched = null;
+      for (const rule of BEHAVIOR_RULES) {
+        if (rule.keys.some(k => t.includes(k))) {
+          matched = rule;
+          break;
+        }
+      }
+      // Fallback contextual matching by subject/relation words
+      if (!matched) {
+        if (/(하나님|주님|예수|성령|교회|예배)/.test(t)) {
+          matched = { cat: 'up', sin: '불신·외식', virtue: '신뢰·예배', diff: 2, polarity: 'pos', verse: PILLAR_INFO.up.verse };
+        } else if (/(가족|동생|형|언니|누나|부모|엄마|아빠|아내|남편|친구|동료|상사|이웃|사람)/.test(t)) {
+          matched = { cat: 'side', sin: '무자비·이기심', virtue: '사랑·양선', diff: 2, polarity: 'pos', verse: PILLAR_INFO.side.verse };
+        } else if (/(돈|재물|소비|쇼핑|거짓|마음|생각|욕구)/.test(t)) {
+          matched = { cat: 'in', sin: '탐욕·교만', virtue: '절제·정직', diff: 2, polarity: 'pos', verse: PILLAR_INFO.in.verse };
+        } else {
+          matched = { cat: 'front', sin: '영적 나태', virtue: '충성·깨어있음', diff: 2, polarity: 'pos', verse: PILLAR_INFO.front.verse };
+        }
+      }
+
+      // Check if user overcame a negative temptation (e.g., "짜증났지만 참음")
+      let finalPolarity = matched.polarity;
+      if (matched.polarity === 'neg' && OVERCOME_MARKERS.some(m => t.includes(m))) {
+        finalPolarity = 'pos';
+      }
+      if (matched.polarity === 'pos' && /(못 했|못했|안 했|안했|실패|포기)/.test(t)) {
+        finalPolarity = 'neg';
+      }
+
+      // Boost difficulty if intense words appear
+      let diff = matched.diff;
+      if (/(원수|엄청|크게|목숨|손해|끝까지|완전히|매일)/.test(t)) diff = Math.min(5, diff + 1);
+
+      const pts = finalPolarity === 'pos' ? DIFFICULTY_POINTS[diff] : DIFFICULTY_PENALTIES[diff];
+      const pillar = PILLAR_INFO[matched.cat];
+
+      return {
+        cat: matched.cat,
+        catName: pillar.name,
+        sin: matched.sin,
+        virtue: matched.virtue,
+        polarity: finalPolarity,
+        diff,
+        points: pts,
+        verse: matched.verse,
+        reason: finalPolarity === 'pos'
+          ? `이 행동은 [${pillar.name}] 영역에서 '${matched.sin}'을 이기고 '${matched.virtue}'의 열매를 맺은 코람데오 순종(★${diff})으로 분석되었습니다.`
+          : `이 행동은 [${pillar.name}] 영역에서 '${matched.sin}'에 걸려 '${matched.virtue}'을 놓친 성찰 항목(★${diff})으로 분석되었습니다.`
+      };
+    }
+
+    let lastAnalysis = null;
+
+    window.fillExample = function(txt) {
+      document.getElementById('free-action-input').value = txt;
+      document.getElementById('btn-analyze-action').click();
+    };
+
+    document.getElementById('btn-analyze-action').addEventListener('click', () => {
+      const txt = document.getElementById('free-action-input').value.trim();
+      if (!txt) {
+        showToast('분석할 행동이나 상황을 먼저 입력해 주세요.');
+        return;
+      }
+      const res = analyzeFreeAction(txt);
+      lastAnalysis = { text: txt, ...res };
+
+      document.getElementById('res-pillar-badge').textContent = res.catName;
+      document.getElementById('res-trait-badge').textContent = `${res.sin} ↔ ${res.virtue}`;
+      const scoreBadge = document.getElementById('res-score-badge');
+      scoreBadge.textContent = `${res.points > 0 ? '+' : ''}${res.points}점`;
+      scoreBadge.className = `text-xs font-black ${res.points > 0 ? 'text-emerald-700' : 'text-[#991B1B]'}`;
+      document.getElementById('res-reason').textContent = res.reason;
+      document.getElementById('res-verse').textContent = res.verse;
+      document.getElementById('res-override-score').value = String(res.points);
+
+      document.getElementById('analysis-result-box').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-save-analyzed').addEventListener('click', () => {
+      if (!lastAnalysis) return;
+      const pts = Number(document.getElementById('res-override-score').value);
+      const obeyed = pts > 0;
+      const diffMap = { 10: 1, 20: 2, 35: 3, 55: 4, 80: 5, '-5': 1, '-10': 2, '-15': 3, '-25': 4, '-40': 5 };
+      state.checks.push({
+        uid: `free_${Date.now()}`,
+        scenarioId: 'free_input',
+        cat: lastAnalysis.cat,
+        catName: lastAnalysis.catName,
+        diff: diffMap[pts] || lastAnalysis.diff,
+        title: lastAnalysis.text,
+        obeyed,
+        points: pts,
+        date: getDateStr(0),
+        note: `${lastAnalysis.sin} ↔ ${lastAnalysis.virtue}`
+      });
+      saveState();
+      document.getElementById('free-action-input').value = '';
+      document.getElementById('analysis-result-box').classList.add('hidden');
+      lastAnalysis = null;
+      renderAll();
+      showToast(obeyed ? `코람데오 순종 기록 완료! (+${pts}점)` : `성찰 기록이 저장되었습니다 (${pts}점).`);
+    });
+
+        document.getElementById('btn-save-and-share').addEventListener('click', () => {
+      if (!lastAnalysis) return;
+      const pts = Number(document.getElementById('res-override-score').value);
+      const obeyed = pts > 0;
+      const diffMap = { 10: 1, 20: 2, 35: 3, 55: 4, 80: 5, '-5': 1, '-10': 2, '-15': 3, '-25': 4, '-40': 5 };
+      const uid = `free_${Date.now()}`;
+      state.checks.push({
+        uid,
+        scenarioId: 'free_input',
+        cat: lastAnalysis.cat,
+        catName: lastAnalysis.catName,
+        diff: diffMap[pts] || lastAnalysis.diff,
+        title: lastAnalysis.text,
+        obeyed,
+        points: pts,
+        date: getDateStr(0),
+        note: `${lastAnalysis.sin} ↔ ${lastAnalysis.virtue}`
+      });
+      saveState();
+      document.getElementById('free-action-input').value = '';
+      document.getElementById('analysis-result-box').classList.add('hidden');
+      lastAnalysis = null;
+      renderAll();
+      openShareModal(uid);
+    });
+
+    
+    document.getElementById('pillar-period-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('.p-period-btn');
+      if (!btn) return;
+      state.pillarPeriod = btn.dataset.period;
+      saveState();
+      renderResearchTab();
+    });
+
+    document.getElementById('training-period-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('.t-period-btn');
+      if (!btn) return;
+      state.trainingPeriod = btn.dataset.period;
+      saveState();
+      renderResearchTab();
+    });
+
+    let editingIntensiveId = null;
+
+    function resetIntensiveForm() {
+      editingIntensiveId = null;
+      document.getElementById('int-title').value = '';
+      document.getElementById('int-content').value = '';
+      document.getElementById('int-period').value = '';
+      document.getElementById('int-score').value = '10';
+      document.getElementById('int-date').value = getDateStr(0);
+      document.getElementById('btn-add-intensive').textContent = '등록';
+      document.getElementById('btn-cancel-intensive').classList.add('hidden');
+    }
+
+    window.editIntensive = function(id) {
+      const item = (state.intensiveLogs || []).find(x => x.id === id);
+      if (!item) return;
+      editingIntensiveId = id;
+      document.getElementById('int-title').value = item.title || '';
+      document.getElementById('int-content').value = item.content || '';
+      document.getElementById('int-period').value = item.period || '';
+      document.getElementById('int-score').value = String(item.score || 10);
+      document.getElementById('int-date').value = item.date || getDateStr(0);
+      document.getElementById('int-category').value = item.itemId || 'mission';
+      document.getElementById('btn-add-intensive').textContent = '수정 완료';
+      document.getElementById('btn-cancel-intensive').classList.remove('hidden');
+      document.getElementById('int-title').focus();
+    };
+
+    window.deleteIntensive = function(id) {
+      state.intensiveLogs = (state.intensiveLogs || []).filter(x => x.id !== id);
+      if (editingIntensiveId === id) resetIntensiveForm();
+      saveState();
+      renderAll();
+      showToast('집중 훈련 기록이 삭제되었습니다.');
+    };
+
+    document.getElementById('btn-cancel-intensive').addEventListener('click', resetIntensiveForm);
+
+    document.getElementById('btn-add-intensive').addEventListener('click', () => {
+      const title = document.getElementById('int-title').value.trim();
+      const content = document.getElementById('int-content').value.trim();
+      const period = document.getElementById('int-period').value.trim();
+      const score = Number(document.getElementById('int-score').value) || 0;
+      const dateVal = document.getElementById('int-date').value || getDateStr(0);
+      const sel = document.getElementById('int-category');
+      const itemId = sel.value;
+      const itemName = sel.options[sel.selectedIndex].text.replace('연동 항목: ', '');
+
+      if (!title || score <= 0) {
+        showToast('제목과 1점 이상의 점수를 입력해 주세요.');
+        return;
+      }
+      if (!Array.isArray(state.intensiveLogs)) state.intensiveLogs = [];
+
+      if (editingIntensiveId) {
+        const idx = state.intensiveLogs.findIndex(x => x.id === editingIntensiveId);
+        if (idx >= 0) {
+          state.intensiveLogs[idx] = { id: editingIntensiveId, title, content, period: period || '1일', score, itemId, itemName, date: dateVal };
+        }
+        showToast(`집중 훈련 '${title}' 기록이 수정되었습니다.`);
+      } else {
+        state.intensiveLogs.unshift({
+          id: `int_${Date.now()}`,
+          title,
+          content,
+          period: period || '1일',
+          score,
+          itemId,
+          itemName,
+          date: dateVal
+        });
+        showToast(`집중 훈련 '${title}' (+${score}점)이 '${itemName}'에 연동 기록되었습니다!`);
+      }
+      saveState();
+      resetIntensiveForm();
+      renderAll();
+    });
+
+    
+    // --- SUPABASE CLOUD SYNC (FOR 10-DAY MULTI-DEVICE TESTERS) ---
+    // 배포 시 아래 두 값에 Supabase Project URL과 anon key를 직접 넣어두면 모든 테스터가 별도 설정 없이 바로 연결됩니다.
+    const DEFAULT_SUPABASE_URL = 'https://njdqzsmbmaucwenwxpgf.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_qWyUWcnKc0tEMkrYclIH8A_KUN2QalN';
+    const SB_CFG_KEY = 'coram_deo_sb_cfg_v1';
+
+    let sbClient = null;
+    let sbUser = null;
+
+    function getSbConfig() {
+      if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
+        return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+      }
+      try {
+        const raw = localStorage.getItem(SB_CFG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { url: '', key: '' };
+    }
+
+    function initSupabase() {
+      const cfg = getSbConfig();
+      const badge = document.getElementById('cloud-status-badge');
+      if (cfg.url && cfg.key && window.supabase && window.supabase.createClient) {
+        try {
+          sbClient = window.supabase.createClient(cfg.url, cfg.key);
+          if (badge) {
+            badge.textContent = '클라우드 연결됨';
+            badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold';
+          }
+          syncFromSupabaseSession();
+        } catch (e) {
+          sbClient = null;
+        }
+      } else if (badge) {
+        badge.textContent = '로컬 모드';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-slate-500 font-semibold';
+      }
+    }
+
+    async function syncFromSupabaseSession() {
+      if (!sbClient) return;
+      try {
+        const { data } = await sbClient.auth.getSession();
+        if (data && data.session && data.session.user) {
+          sbUser = data.session.user;
+          const nick = (sbUser.user_metadata && sbUser.user_metadata.nickname) || sbUser.email.split('@')[0];
+          currentUser = { provider: 'cloud', name: nick, uid: sbUser.id };
+          const { data: stRow } = await sbClient.from('coram_user_states').select('state_json').eq('user_id', sbUser.id).maybeSingle();
+          if (stRow && stRow.state_json && Array.isArray(stRow.state_json.checks)) {
+            state = stRow.state_json;
+            try { localStorage.setItem(getStorageKey(), JSON.stringify(state)); } catch (e) {}
+          } else {
+            await pushStateToCloud();
+          }
+          renderAll();
+        }
+      } catch (e) {}
+    }
+
+    async function pushStateToCloud() {
+      if (!sbClient || !sbUser) return;
+      try {
+        await sbClient.from('coram_user_states').upsert({
+          user_id: sbUser.id,
+          state_json: state,
+          updated_at: new Date().toISOString()
+        });
+        const lv = getCurrentLevel(getTotalScore());
+        await sbClient.from('coram_profiles').upsert({
+          id: sbUser.id,
+          nickname: currentUser.name,
+          level_label: `Lv.${lv.level} ${lv.name}`,
+          updated_at: new Date().toISOString()
+        });
+      } catch (e) {}
+    }
+
+    document.getElementById('btn-save-sb-config').addEventListener('click', () => {
+      const url = document.getElementById('sb-url-input').value.trim();
+      const key = document.getElementById('sb-key-input').value.trim();
+      if (!url.startsWith('https://') || !key) {
+        showToast('https:// 로 시작하는 Project URL과 anon key를 입력해 주세요.');
+        return;
+      }
+      try { localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url, key })); } catch (e) {}
+      initSupabase();
+      showToast('클라우드 DB 설정이 저장되었습니다!');
+    });
+
+    document.getElementById('btn-email-signup').addEventListener('click', async () => {
+      if (!sbClient) { showToast('먼저 아래 클라우드 DB 설정을 입력해 주세요.'); return; }
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const nickname = document.getElementById('auth-nickname').value.trim() || email.split('@')[0];
+      if (!email || password.length < 6) { showToast('이메일과 6자 이상 비밀번호를 입력해 주세요.'); return; }
+      const { data, error } = await sbClient.auth.signUp({ email, password, options: { data: { nickname } } });
+      if (error) { showToast('가입 오류: ' + error.message); return; }
+      if (data.session && data.user) {
+        sbUser = data.user;
+        currentUser = { provider: 'cloud', name: nickname, uid: sbUser.id };
+        await pushStateToCloud();
+        closeAuthModal();
+        renderAll();
+        showToast(`${nickname}님 회원가입 및 클라우드 동기화가 시작되었습니다!`);
+      } else if (data.user) {
+        closeAuthModal();
+        showToast('확인 메일을 보냈습니다! 이메일 인증 후 로그인해 주세요.');
+      }
+    });
+
+    document.getElementById('btn-email-login').addEventListener('click', async () => {
+      if (!sbClient) { showToast('먼저 아래 클라우드 DB 설정을 입력해 주세요.'); return; }
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      if (!email || !password) { showToast('이메일과 비밀번호를 입력해 주세요.'); return; }
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (error) { showToast('로그인 실패: ' + error.message); return; }
+      await syncFromSupabaseSession();
+      closeAuthModal();
+      showToast('로그인 및 기기 간 데이터 동기화 완료!');
+    });
+
+    
+    window.togglePrayerAnswered = function(id) {
+      const p = (state.prayers || []).find(x => x.id === id);
+      if (!p) return;
+      p.answered = !p.answered;
+      saveState();
+      renderTrainingTab();
+      showToast(p.answered ? '기도 성취(응답)가 체크되었습니다! 감사합니다.' : '기도 중 상태로 변경되었습니다.');
+    };
+
+    window.deletePrayer = function(id) {
+      state.prayers = (state.prayers || []).filter(x => x.id !== id);
+      saveState();
+      renderTrainingTab();
+      showToast('기도 기록이 삭제되었습니다.');
+    };
+
+    document.getElementById('btn-add-prayer').addEventListener('click', () => {
+      const title = document.getElementById('prayer-title').value.trim();
+      const target = document.getElementById('prayer-target').value.trim() || '본인';
+      const content = document.getElementById('prayer-content').value.trim();
+      const answered = document.getElementById('prayer-answered').checked;
+      if (!title) {
+        showToast('기도 제목을 입력해 주세요.');
+        return;
+      }
+      if (!Array.isArray(state.prayers)) state.prayers = [];
+      state.prayers.unshift({
+        id: `pr_${Date.now()}`,
+        title,
+        target,
+        content,
+        answered,
+        date: getDateStr(0)
+      });
+      saveState();
+      document.getElementById('prayer-title').value = '';
+      document.getElementById('prayer-target').value = '';
+      document.getElementById('prayer-content').value = '';
+      document.getElementById('prayer-answered').checked = false;
+      renderTrainingTab();
+      showToast('기도 제목이 누적 기록되었습니다.');
+    });
+
+    
+    let pendingSermonImg = '';
+    document.getElementById('sermon-img-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 600;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingSermonImg = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('sermon-preview-img').src = pendingSermonImg;
+          document.getElementById('sermon-preview-wrap').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-save-sermon').addEventListener('click', () => {
+      const decision = document.getElementById('sermon-decision-input').value.trim();
+      const applied = document.getElementById('sermon-applied-check').checked;
+      const img = pendingSermonImg || (state.sermon && state.sermon.img) || '';
+      if (!decision && !img) {
+        showToast('주일설교 이미지나 결단 내용을 입력해 주세요.');
+        return;
+      }
+      state.sermon = { img, decision, applied, date: getDateStr(0) };
+      saveState();
+      renderAll();
+      const pts = (decision ? 20 : 0) + (applied ? 30 : 0);
+      showToast(`주일설교 기록 완료! (+${pts}점 반영, 홈 화면에 적용됨)`);
+    });
+
+    window.toggleQtApplied = function(id) {
+      const q = (state.qtLogs || []).find(x => x.id === id);
+      if (!q) return;
+      q.applied = !q.applied;
+      saveState();
+      renderAll();
+      showToast(q.applied ? '묵상 적용 완료! (+20점 추가)' : '적용 체크가 해제되었습니다.');
+    };
+
+    document.getElementById('btn-add-qt').addEventListener('click', () => {
+      const decision = document.getElementById('qt-decision-input').value.trim();
+      const applied = document.getElementById('qt-applied-check').checked;
+      if (!decision) { showToast('묵상 결단 내용을 입력해 주세요.'); return; }
+      if (!Array.isArray(state.qtLogs)) state.qtLogs = [];
+      state.qtLogs.unshift({ id: `qt_${Date.now()}`, decision, applied, date: getDateStr(0) });
+      saveState();
+      document.getElementById('qt-decision-input').value = '';
+      document.getElementById('qt-applied-check').checked = false;
+      renderAll();
+      showToast(`묵상 기록 완료! (+${10 + (applied ? 20 : 0)}점)`);
+    });
+
+    window.toggleEvStage = function(id, stage) {
+      const ev = (state.evangelisms || []).find(x => x.id === id);
+      if (!ev) return;
+      ev[stage] = !ev[stage];
+      if (ev[stage] && !ev[stage + 'Date']) ev[stage + 'Date'] = getDateStr(0);
+      saveState();
+      renderAll();
+      showToast('태신자 단계 및 점수가 업데이트되었습니다.');
+    };
+
+    document.getElementById('btn-add-evangelism').addEventListener('click', () => {
+      const name = document.getElementById('ev-name').value.trim();
+      const relation = document.getElementById('ev-relation').value.trim();
+      if (!name) { showToast('태신자 성명을 입력해 주세요.'); return; }
+      const effort = document.getElementById('ev-chk-effort').checked;
+      const invite = document.getElementById('ev-chk-invite').checked;
+      const reg = document.getElementById('ev-chk-reg').checked;
+      const baptism = document.getElementById('ev-chk-baptism').checked;
+      const evObj = {
+        id: `ev_${Date.now()}`,
+        name,
+        relation,
+        effort, effortDate: document.getElementById('ev-date-effort').value || (effort ? getDateStr(0) : ''),
+        invite, inviteDate: document.getElementById('ev-date-invite').value || (invite ? getDateStr(0) : ''),
+        reg, regDate: document.getElementById('ev-date-reg').value || (reg ? getDateStr(0) : ''),
+        baptism, baptismDate: document.getElementById('ev-date-baptism').value || (baptism ? getDateStr(0) : '')
+      };
+      if (!Array.isArray(state.evangelisms)) state.evangelisms = [];
+      state.evangelisms.unshift(evObj);
+      saveState();
+      document.getElementById('ev-name').value = '';
+      document.getElementById('ev-relation').value = '';
+      ['effort','invite','reg','baptism'].forEach(k => {
+        document.getElementById('ev-chk-' + k).checked = false;
+        document.getElementById('ev-date-' + k).value = '';
+      });
+      renderAll();
+      showToast(`태신자 '${name}' 등록 완료! (+${getEvangelismScore(evObj).toLocaleString()}점)`);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSupabase();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
