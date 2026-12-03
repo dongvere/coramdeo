@@ -104,26 +104,8 @@
             <p id="home-sermon-decision" class="text-xs text-slate-700 leading-relaxed">훈련 > 예배에서 주일설교 이미지와 결단을 등록하면 이곳에 대표 대문으로 표시됩니다.</p>
           </div>
         </div>
-        <!-- 1. Top Hero: Today's Red Letter Verse (부각) -->
-        <div class="rounded-2xl bg-gradient-to-br from-white via-[#FAF8F5] to-red-50/50 border-2 border-[#991B1B]/25 p-5 shadow-md space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#991B1B] tracking-tight">
-              <i data-lucide="book-open" class="w-4 h-4"></i>
-              오늘의 Red Letter (<span id="home-verse-date"></span>)
-            </span>
-            <button id="btn-next-verse" class="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-stone-100">
-              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-              다른 말씀
-            </button>
-          </div>
-          <blockquote id="home-verse-text" class="serif-kr text-[17px] leading-relaxed red-letter font-bold py-1"></blockquote>
-          <div class="flex items-center justify-between pt-1 border-t border-red-100">
-            <span id="home-verse-ref" class="text-xs font-bold text-slate-800"></span>
-            <span id="home-verse-worldview" class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-50 text-[#991B1B] border border-red-200 font-semibold"></span>
-          </div>
-        </div>
 
-        <!-- 2. Today's Quick Summary Grid -->
+        <!-- 1. Today's Quick Summary Grid -->
         <div class="grid grid-cols-2 gap-3">
           <div class="rounded-2xl bg-white border border-stone-200 p-3.5 shadow-sm">
             <div class="flex items-center justify-between text-xs text-slate-500">
@@ -142,14 +124,14 @@
               <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i>
             </div>
             <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="home-today-training" class="text-2xl font-bold text-slate-900">0</span>
-              <span class="text-xs text-slate-500">/ 12개</span>
+              <span id="home-today-training" class="text-2xl font-bold text-amber-700">0</span>
+              <span class="text-xs text-slate-500">점</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">체크 +1 / 미체크 -0.1점</p>
+            <p id="home-today-training-sub" class="text-[11px] text-slate-500 mt-0.5">오늘 0 / 12개 기본훈련</p>
           </div>
         </div>
 
-        <!-- 3. Quick Action CTA -->
+        <!-- 2. Quick Action CTA -->
         <div class="flex gap-2.5">
           <button data-goto="check" class="flex-1 py-3 px-4 rounded-xl bg-[#991B1B] text-white text-sm font-semibold shadow-sm hover:bg-[#7F1D1D] transition flex items-center justify-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -161,44 +143,13 @@
           </button>
         </div>
 
-        <!-- 4. Muted Journey Level Card (제자도 방향성 추이 위칸, 눈에 안 띄는 차분한 톤) -->
-        <div class="rounded-2xl bg-stone-100/80 border border-stone-200 text-slate-700 p-4 relative overflow-hidden">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] tracking-wider text-slate-500 font-semibold">성장 · 나의 여정</span>
-                <button onclick="openLevelGuideModal()" class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-stone-300 hover:bg-stone-50 text-slate-600 font-semibold transition">9단계 안내</button>
-              </div>
-              <h2 id="home-level-title" class="text-base font-bold text-slate-800 mt-1">Lv.2 길 앞에 선 여행자</h2>
-              <p id="home-level-desc" class="text-[11px] text-slate-500 mt-0.5 leading-relaxed"></p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-lg shrink-0" id="home-level-emoji">🚪</div>
-          </div>
-
-          <div class="mt-3">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-slate-500">다음 단계: <strong id="home-next-level" class="text-slate-700">-</strong></span>
-              <span class="font-semibold text-slate-600"><span id="home-progress-pct">0</span>%</span>
-            </div>
-            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
-              <div id="home-progress-bar" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-            <p id="home-points-left" class="text-[10px] text-slate-500 mt-1"></p>
-          </div>
-        </div>
-
-        <!-- 5. Score Direction Chart -->
+        <!-- 3. Recent Coram Deo History Log (나의 여정에서 홈으로 이동) -->
         <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">제자도 방향성 추이</h3>
-              <p class="text-[11px] text-slate-500">최근 14일 누적 점수 흐름</p>
-            </div>
-            <span id="home-trend-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">상승 중</span>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">최근 코람데오 기록</h3>
+            <span id="history-total-count" class="text-xs text-slate-500">0건</span>
           </div>
-          <div class="relative h-44">
-            <canvas id="homeTrendChart"></canvas>
-          </div>
+          <div id="history-log-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
         </div>
       </section>
 
@@ -382,6 +333,19 @@
 
       <!-- TAB 4: RESEARCH & WEAKNESS -->
       <section id="tab-research" class="tab-panel space-y-4">
+        <!-- Score Direction Chart (홈에서 분석으로 이동) -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">제자도 방향성 추이</h3>
+              <p class="text-[11px] text-slate-500">최근 14일 누적 점수 흐름</p>
+            </div>
+            <span id="home-trend-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">상승 중</span>
+          </div>
+          <div class="relative h-44">
+            <canvas id="homeTrendChart"></canvas>
+          </div>
+        </div>
         <!-- 4-Pillar Weakness Diagnosis (4각형 레이더) -->
         <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
@@ -528,14 +492,7 @@
           <div id="shared-feed-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- Recent History Log -->
-        <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900">최근 코람데오 기록</h3>
-            <span id="history-total-count" class="text-xs text-slate-500">0건</span>
-          </div>
-          <div id="history-log-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-        </div>
+
 
         <!-- Data Management -->
         <div class="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm space-y-2.5">
@@ -726,7 +683,7 @@
             <input id="sermon-applied-check" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
             삶에 적용 완료 (+30점)
           </label>
-          <button id="btn-save-sermon" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">설교 결단 저장</button>
+          <div class="flex gap-1.5"><button id="btn-cancel-sermon" class="hidden px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button><button id="btn-save-sermon" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">설교 결단 저장</button></div>
         </div>
       </div>
       <div id="sermon-archive-body" class="space-y-4"></div>
@@ -759,7 +716,7 @@
             <input id="qt-applied-check" type="checkbox" class="rounded border-stone-300 text-amber-600" />
             오늘 적용 완료 (+20점)
           </label>
-          <button id="btn-add-qt" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">묵상 기록</button>
+          <div class="flex gap-1.5"><button id="btn-cancel-qt" class="hidden px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button><button id="btn-add-qt" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">묵상 기록</button></div>
         </div>
       </div>
       <div id="qt-archive-body" class="space-y-3"></div>
@@ -792,7 +749,7 @@
             <input id="prayer-answered" type="checkbox" class="rounded border-stone-300 text-[#991B1B]" />
             성취(응답) 완료 (+100점)
           </label>
-          <button id="btn-add-prayer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">기도 기록하기</button>
+          <div class="flex gap-1.5"><button id="btn-cancel-prayer" class="hidden px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button><button id="btn-add-prayer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">기도 기록하기</button></div>
         </div>
       </div>
       <div id="prayer-list" class="space-y-2.5"></div>
@@ -837,7 +794,10 @@
             <input id="ev-date-baptism" type="date" class="border rounded px-1 py-0.5 text-[10px] w-24" />
           </label>
         </div>
-        <button id="btn-add-evangelism" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">태신자 등록하기</button>
+        <div class="flex gap-2">
+          <button id="btn-cancel-evangelism" class="hidden px-3 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button>
+          <button id="btn-add-evangelism" class="flex-1 py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">태신자 등록하기</button>
+        </div>
       </div>
       <div id="evangelism-list" class="space-y-2.5"></div>
     </div>
@@ -865,7 +825,7 @@
         </div>
         <input id="fl-people" type="text" placeholder="만난 이들 (예: 순원들, 바울 형제)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
         <textarea id="fl-content" rows="2" placeholder="함께 나눈 말씀, 기도제목, 은혜의 내용을 적어보세요 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
-        <button id="btn-add-fellowship" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">교제 기록하기 (+10점)</button>
+        <div class="flex gap-2"><button id="btn-cancel-fellowship" class="hidden px-3 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button><button id="btn-add-fellowship" class="flex-1 py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">교제 기록하기 (+10점)</button></div>
       </div>
       <div id="fellowship-list" class="space-y-2.5"></div>
     </div>
@@ -893,7 +853,7 @@
         </div>
         <input id="act-people" type="text" placeholder="만난 이들 / 대상" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]" />
         <textarea id="act-content" rows="2" placeholder="나눈 내용 및 섬김 기록 (+10점)..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]"></textarea>
-        <button id="btn-add-activity" class="w-full py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">기록하기 (+10점)</button>
+        <div class="flex gap-2"><button id="btn-cancel-activity" class="hidden px-3 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-slate-600">취소</button><button id="btn-add-activity" class="flex-1 py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-bold">기록하기 (+10점)</button></div>
       </div>
       <div id="activity-list" class="space-y-2.5"></div>
     </div>
@@ -1276,9 +1236,13 @@
       return (t && t.pts) ? t.pts : TRAINING_POINT_PER_ITEM;
     }
 
+    function getEvangelismEffortCount(ev) {
+      if (typeof ev.effortCount === 'number') return ev.effortCount;
+      return ev.effort ? 1 : 0;
+    }
+
     function getEvangelismScore(ev) {
-      let s = 0;
-      if (ev.effort) s += 10;
+      let s = getEvangelismEffortCount(ev) * 10;
       if (ev.invite) s += 50;
       if (ev.reg) s += 100;
       if (ev.baptism) s += 1000;
@@ -1360,10 +1324,38 @@
     }
 
     // --- 4. RENDER FUNCTIONS ---
+    function getTodayTrainingScore() {
+      const today = getDateStr(0);
+      let sc = 0;
+      (state.dailyTraining[today] || []).forEach(tid => { sc += getTrainingPts(tid); });
+      (state.sermonLogs || []).filter(sm => sm.date === today).forEach(sm => {
+        if (sm.decision) sc += 20;
+        if (sm.applied) sc += 30;
+      });
+      (state.qtLogs || []).filter(q => q.date === today).forEach(q => {
+        sc += 10 + (q.applied ? 20 : 0);
+      });
+      (state.prayers || []).filter(p => p.date === today).forEach(p => {
+        sc += 10 + (p.answered ? 100 : 0);
+      });
+      (state.evangelisms || []).forEach(ev => {
+        const effDates = Array.isArray(ev.effortDates) ? ev.effortDates : (ev.effortDate ? [ev.effortDate] : []);
+        sc += effDates.filter(d => d === today).length * 10;
+        if (ev.invite && ev.inviteDate === today) sc += 50;
+        if (ev.reg && ev.regDate === today) sc += 100;
+        if (ev.baptism && ev.baptismDate === today) sc += 1000;
+      });
+      sc += (state.fellowshipLogs || []).filter(x => x.date === today).length * 10;
+      sc += (state.missionLogs || []).filter(x => x.date === today).length * 10;
+      sc += (state.serviceLogs || []).filter(x => x.date === today).length * 10;
+      sc += (state.charityLogs || []).filter(x => x.date === today).length * 10;
+      (state.intensiveLogs || []).filter(x => x.date === today).forEach(x => { sc += Number(x.score) || 0; });
+      return Number(sc.toFixed(1));
+    }
+
     function renderHeaderAndHome() {
       const total = getTotalScore();
       const lv = getCurrentLevel(total);
-      const nextLv = LEVELS.find(l => l.level === lv.level + 1);
 
       const trTotal = getTrainingTotalScore();
       const prTotal = getPracticeTotalScore();
@@ -1378,41 +1370,18 @@
         userLabelEl.textContent = currentUser.provider === 'guest' ? '간편 가입' : `${pMap[currentUser.provider] || ''}·${currentUser.name}`;
       }
 
-      document.getElementById('home-level-title').textContent = `Lv.${lv.level} ${lv.name}`;
-      document.getElementById('home-level-desc').textContent = lv.desc;
-      document.getElementById('home-level-emoji').textContent = lv.emoji;
-
-      if (nextLv) {
-        const span = nextLv.min - lv.min;
-        const pct = Math.min(100, Math.max(0, Math.round(((total - lv.min) / span) * 100)));
-        document.getElementById('home-next-level').textContent = `Lv.${nextLv.level} ${nextLv.name}`;
-        document.getElementById('home-progress-pct').textContent = pct;
-        document.getElementById('home-progress-bar').style.width = `${pct}%`;
-        document.getElementById('home-points-left').textContent = `다음 단계까지 ${(nextLv.min - total).toLocaleString()}점 남았습니다.`;
-      } else {
-        document.getElementById('home-next-level').textContent = '최고 단계 도달';
-        document.getElementById('home-progress-pct').textContent = '100';
-        document.getElementById('home-progress-bar').style.width = '100%';
-        document.getElementById('home-points-left').textContent = '오늘도 코람데오의 여정을 이어가세요!';
-      }
-
-      const todayNum = Number(getDateStr(0).replace(/-/g, ''));
-      const activeVerseIdx = state.verseIdx === null || state.verseIdx === undefined ? (todayNum % VERSES.length) : (state.verseIdx % VERSES.length);
-      const v = VERSES[activeVerseIdx];
-      document.getElementById('home-verse-date').textContent = getDateStr(0);
-      document.getElementById('home-verse-text').textContent = v.text;
-      document.getElementById('home-verse-ref').textContent = v.ref;
-      document.getElementById('home-verse-worldview').textContent = v.worldview;
-
       const today = getDateStr(0);
       const todayChecks = state.checks.filter(c => c.date === today);
       const todayScore = todayChecks.reduce((s, c) => s + c.points, 0);
       const todayObeyed = todayChecks.filter(c => c.obeyed).length;
-      const todayTr = (state.dailyTraining[today] || []).length;
+      const todayTrCount = (state.dailyTraining[today] || []).length;
+      const todayTrScore = getTodayTrainingScore();
 
       document.getElementById('home-today-score').textContent = todayScore;
       document.getElementById('home-today-count').textContent = `${todayObeyed}건 순종 기록`;
-      document.getElementById('home-today-training').textContent = todayTr;
+      document.getElementById('home-today-training').textContent = todayTrScore.toLocaleString();
+      const trSubEl = document.getElementById('home-today-training-sub');
+      if (trSubEl) trSubEl.textContent = `오늘 ${todayTrCount} / 12개 기본훈련`;
 
       const smLogs = [...(state.sermonLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const sm = smLogs[0] || state.sermon || {};
@@ -1442,7 +1411,6 @@
 
       renderHomeTrendChart();
     }
-
     function renderHomeTrendChart() {
       const labels = [];
       const cumulativeData = [];
@@ -1627,23 +1595,30 @@
         const evs = state.evangelisms || [];
         evEl.innerHTML = evs.length === 0
           ? '<p class="text-[11px] text-slate-400 text-center py-2">등록된 태신자가 없습니다.</p>'
-          : evs.map(ev => `
+          : evs.map(ev => {
+            const effCnt = getEvangelismEffortCount(ev);
+            return `
             <div class="rounded-xl border border-stone-200 p-3 bg-stone-50/80 space-y-2">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <div>
                   <span class="text-xs font-bold text-slate-900">${ev.name}</span>
                   <span class="text-[10px] text-slate-500 ml-1">(${ev.relation || '지인'})</span>
                 </div>
-                <span class="text-xs font-bold text-[#991B1B]">+${getEvangelismScore(ev).toLocaleString()}점</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-[#991B1B]">+${getEvangelismScore(ev).toLocaleString()}점</span>
+                  <button onclick="editEvangelism('${ev.id}')" class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-stone-300 text-slate-600">수정</button>
+                  <button onclick="deleteEvangelism('${ev.id}')" class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-red-200 text-[#991B1B]">삭제</button>
+                </div>
               </div>
               <div class="grid grid-cols-4 gap-1 text-[10px]">
-                <button onclick="toggleEvStage('${ev.id}','effort')" class="py-1 px-1 rounded border font-semibold ${ev.effort ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-stone-300'}">노력${ev.effortDate ? '<br>'+ev.effortDate.slice(5) : ''}</button>
+                <button onclick="addEvangelismEffort('${ev.id}')" class="py-1 px-1 rounded border font-semibold ${effCnt > 0 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-stone-300'}">노력 +10<br>${effCnt}회</button>
                 <button onclick="toggleEvStage('${ev.id}','invite')" class="py-1 px-1 rounded border font-semibold ${ev.invite ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">초청${ev.inviteDate ? '<br>'+ev.inviteDate.slice(5) : ''}</button>
                 <button onclick="toggleEvStage('${ev.id}','reg')" class="py-1 px-1 rounded border font-semibold ${ev.reg ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">등록${ev.regDate ? '<br>'+ev.regDate.slice(5) : ''}</button>
                 <button onclick="toggleEvStage('${ev.id}','baptism')" class="py-1 px-1 rounded border font-semibold ${ev.baptism ? 'bg-[#991B1B] text-white border-[#991B1B]' : 'bg-white text-slate-600 border-stone-300'}">세례${ev.baptismDate ? '<br>'+ev.baptismDate.slice(5) : ''}</button>
               </div>
             </div>
-          `).join('');
+          `;
+          }).join('');
       }
 
       const prList = state.prayers || [];
@@ -1668,6 +1643,7 @@
                   <button onclick="togglePrayerAnswered('${p.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${p.answered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">
                     ${p.answered ? '✓ 성취됨' : '기도 중'}
                   </button>
+                  <button onclick="editPrayer('${p.id}')" class="px-1.5 py-1 rounded-lg text-[10px] text-slate-600 border border-stone-300 bg-white">수정</button>
                   <button onclick="deletePrayer('${p.id}')" class="px-1.5 py-1 rounded-lg text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
                 </div>
               </div>
@@ -2031,7 +2007,7 @@
         b.classList.toggle('text-[#991B1B]', active);
         b.classList.toggle('text-slate-400', !active);
       });
-      if (tabName === 'research') renderResearchTab();
+      if (tabName === 'research') { renderResearchTab(); renderHomeTrendChart(); }
       if (tabName === 'training') renderTrainingTab();
       if (window.lucide) window.lucide.createIcons();
       if (tabName === 'home') renderHeaderAndHome();
@@ -2123,13 +2099,7 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.goto));
     });
 
-    document.getElementById('btn-next-verse').addEventListener('click', () => {
-      const todayNum = Number(getDateStr(0).replace(/-/g, ''));
-      const curIdx = state.verseIdx === null || state.verseIdx === undefined ? (todayNum % VERSES.length) : state.verseIdx;
-      state.verseIdx = (curIdx + 1) % VERSES.length;
-      saveState();
-      renderHeaderAndHome();
-    });
+    
 
     document.getElementById('check-category-filters').addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-chip');
@@ -2844,6 +2814,28 @@
       showToast('기도 기록이 삭제되었습니다.');
     };
 
+        let editingPrayerId = null;
+    function resetPrayerForm() {
+      editingPrayerId = null;
+      document.getElementById('prayer-title').value = '';
+      document.getElementById('prayer-target').value = '';
+      document.getElementById('prayer-content').value = '';
+      document.getElementById('prayer-answered').checked = false;
+      document.getElementById('btn-add-prayer').textContent = '기도 기록하기';
+      document.getElementById('btn-cancel-prayer').classList.add('hidden');
+    }
+    document.getElementById('btn-cancel-prayer').addEventListener('click', resetPrayerForm);
+    window.editPrayer = function(id) {
+      const p = (state.prayers || []).find(x => x.id === id);
+      if (!p) return;
+      editingPrayerId = id;
+      document.getElementById('prayer-title').value = p.title || '';
+      document.getElementById('prayer-target').value = p.target || '';
+      document.getElementById('prayer-content').value = p.content || '';
+      document.getElementById('prayer-answered').checked = !!p.answered;
+      document.getElementById('btn-add-prayer').textContent = '수정 완료';
+      document.getElementById('btn-cancel-prayer').classList.remove('hidden');
+    };
     document.getElementById('btn-add-prayer').addEventListener('click', () => {
       const title = document.getElementById('prayer-title').value.trim();
       const target = document.getElementById('prayer-target').value.trim() || '본인';
@@ -2854,14 +2846,13 @@
         return;
       }
       if (!Array.isArray(state.prayers)) state.prayers = [];
-      state.prayers.unshift({
-        id: `pr_${Date.now()}`,
-        title,
-        target,
-        content,
-        answered,
-        date: getDateStr(0)
-      });
+      if (editingPrayerId) {
+        const idx = state.prayers.findIndex(x => x.id === editingPrayerId);
+        if (idx >= 0) state.prayers[idx] = { ...state.prayers[idx], title, target, content, answered };
+        resetPrayerForm();
+      } else {
+        state.prayers.unshift({ id: `pr_${Date.now()}`, title, target, content, answered, date: getDateStr(0) });
+      }
       saveState();
       document.getElementById('prayer-title').value = '';
       document.getElementById('prayer-target').value = '';
@@ -2895,6 +2886,35 @@
       reader.readAsDataURL(file);
     });
 
+        let editingSermonId = null;
+    function resetSermonForm() {
+      editingSermonId = null;
+      pendingSermonImg = '';
+      document.getElementById('sermon-decision-input').value = '';
+      document.getElementById('sermon-applied-check').checked = false;
+      document.getElementById('sermon-preview-wrap').classList.add('hidden');
+      document.getElementById('sermon-date-input').value = getDateStr(0);
+      document.getElementById('btn-save-sermon').textContent = '설교 결단 저장';
+      document.getElementById('btn-cancel-sermon').classList.add('hidden');
+    }
+    document.getElementById('btn-cancel-sermon').addEventListener('click', resetSermonForm);
+    window.editSermonLog = function(id) {
+      const sm = (state.sermonLogs || []).find(x => x.id === id);
+      if (!sm) return;
+      editingSermonId = id;
+      pendingSermonImg = sm.img || '';
+      document.getElementById('sermon-date-input').value = sm.date || getDateStr(0);
+      document.getElementById('sermon-decision-input').value = sm.decision || '';
+      document.getElementById('sermon-applied-check').checked = !!sm.applied;
+      if (sm.img) {
+        document.getElementById('sermon-preview-img').src = sm.img;
+        document.getElementById('sermon-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('sermon-preview-wrap').classList.add('hidden');
+      }
+      document.getElementById('btn-save-sermon').textContent = '수정 완료';
+      document.getElementById('btn-cancel-sermon').classList.remove('hidden');
+    };
     document.getElementById('btn-save-sermon').addEventListener('click', () => {
       const decision = document.getElementById('sermon-decision-input').value.trim();
       const applied = document.getElementById('sermon-applied-check').checked;
@@ -2905,8 +2925,16 @@
         return;
       }
       if (!Array.isArray(state.sermonLogs)) state.sermonLogs = [];
-      const newEntry = { id: `sm_${Date.now()}`, img, decision, applied, date: dateVal };
-      state.sermonLogs.unshift(newEntry);
+      if (editingSermonId) {
+        const idx = state.sermonLogs.findIndex(x => x.id === editingSermonId);
+        if (idx >= 0) state.sermonLogs[idx] = { id: editingSermonId, img, decision, applied, date: dateVal };
+        state.sermon = state.sermonLogs[0] || {};
+        resetSermonForm();
+      } else {
+        const newEntry = { id: `sm_${Date.now()}`, img, decision, applied, date: dateVal };
+        state.sermonLogs.unshift(newEntry);
+        state.sermon = newEntry;
+      }
       state.sermon = newEntry;
       saveState();
       pendingSermonImg = '';
@@ -2961,6 +2989,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-xs font-bold text-amber-700">+10점</span>
+                <button onclick="editActivityLog('${a.id}')" class="text-[10px] px-1.5 py-0.5 rounded border border-stone-300 bg-white text-slate-600">수정</button>
                 <button onclick="deleteActivityLog('${a.id}')" class="text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
               </div>
             </div>
@@ -2979,6 +3008,29 @@
       showToast(`${meta.label} 기록이 삭제되었습니다.`);
     };
 
+        let editingActivityId = null;
+    function resetActivityForm() {
+      editingActivityId = null;
+      document.getElementById('act-time').value = '';
+      document.getElementById('act-place').value = '';
+      document.getElementById('act-people').value = '';
+      document.getElementById('act-content').value = '';
+      document.getElementById('btn-add-activity').textContent = '기록하기 (+10점)';
+      document.getElementById('btn-cancel-activity').classList.add('hidden');
+    }
+    document.getElementById('btn-cancel-activity').addEventListener('click', resetActivityForm);
+    window.editActivityLog = function(id) {
+      const meta = ACTIVITY_META[activeActivityType];
+      const a = (state[meta.key] || []).find(x => x.id === id);
+      if (!a) return;
+      editingActivityId = id;
+      document.getElementById('act-time').value = a.time || '';
+      document.getElementById('act-place').value = a.place || '';
+      document.getElementById('act-people').value = a.people || '';
+      document.getElementById('act-content').value = a.content || '';
+      document.getElementById('btn-add-activity').textContent = '수정 완료';
+      document.getElementById('btn-cancel-activity').classList.remove('hidden');
+    };
     document.getElementById('btn-add-activity').addEventListener('click', () => {
       const meta = ACTIVITY_META[activeActivityType];
       const time = document.getElementById('act-time').value.trim();
@@ -2990,14 +3042,13 @@
         return;
       }
       if (!Array.isArray(state[meta.key])) state[meta.key] = [];
-      state[meta.key].unshift({
-        id: `${activeActivityType}_${Date.now()}`,
-        time: time || getDateStr(0),
-        place,
-        people: people || '이웃과 함께',
-        content,
-        date: getDateStr(0)
-      });
+      if (editingActivityId) {
+        const idx = state[meta.key].findIndex(x => x.id === editingActivityId);
+        if (idx >= 0) state[meta.key][idx] = { ...state[meta.key][idx], time: time || getDateStr(0), place, people: people || '이웃과 함께', content };
+        resetActivityForm();
+      } else {
+        state[meta.key].unshift({ id: `${activeActivityType}_${Date.now()}`, time: time || getDateStr(0), place, people: people || '이웃과 함께', content, date: getDateStr(0) });
+      }
       saveState();
       document.getElementById('act-time').value = '';
       document.getElementById('act-place').value = '';
@@ -3038,6 +3089,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-xs font-bold text-amber-700">+10점</span>
+                <button onclick="editFellowshipLog('${f.id}')" class="text-[10px] px-1.5 py-0.5 rounded border border-stone-300 bg-white text-slate-600">수정</button>
                 <button onclick="deleteFellowshipLog('${f.id}')" class="text-[10px] text-slate-400 hover:text-[#991B1B]">삭제</button>
               </div>
             </div>
@@ -3055,6 +3107,28 @@
       showToast('교제 기록이 삭제되었습니다.');
     };
 
+        let editingFellowshipId = null;
+    function resetFellowshipForm() {
+      editingFellowshipId = null;
+      document.getElementById('fl-time').value = '';
+      document.getElementById('fl-place').value = '';
+      document.getElementById('fl-people').value = '';
+      document.getElementById('fl-content').value = '';
+      document.getElementById('btn-add-fellowship').textContent = '교제 기록하기 (+10점)';
+      document.getElementById('btn-cancel-fellowship').classList.add('hidden');
+    }
+    document.getElementById('btn-cancel-fellowship').addEventListener('click', resetFellowshipForm);
+    window.editFellowshipLog = function(id) {
+      const f = (state.fellowshipLogs || []).find(x => x.id === id);
+      if (!f) return;
+      editingFellowshipId = id;
+      document.getElementById('fl-time').value = f.time || '';
+      document.getElementById('fl-place').value = f.place || '';
+      document.getElementById('fl-people').value = f.people || '';
+      document.getElementById('fl-content').value = f.content || '';
+      document.getElementById('btn-add-fellowship').textContent = '수정 완료';
+      document.getElementById('btn-cancel-fellowship').classList.remove('hidden');
+    };
     document.getElementById('btn-add-fellowship').addEventListener('click', () => {
       const time = document.getElementById('fl-time').value.trim();
       const place = document.getElementById('fl-place').value.trim();
@@ -3065,14 +3139,13 @@
         return;
       }
       if (!Array.isArray(state.fellowshipLogs)) state.fellowshipLogs = [];
-      state.fellowshipLogs.unshift({
-        id: `fl_${Date.now()}`,
-        time: time || getDateStr(0),
-        place,
-        people: people || '지체들과 함께',
-        content,
-        date: getDateStr(0)
-      });
+      if (editingFellowshipId) {
+        const idx = state.fellowshipLogs.findIndex(x => x.id === editingFellowshipId);
+        if (idx >= 0) state.fellowshipLogs[idx] = { ...state.fellowshipLogs[idx], time: time || getDateStr(0), place, people: people || '지체들과 함께', content };
+        resetFellowshipForm();
+      } else {
+        state.fellowshipLogs.unshift({ id: `fl_${Date.now()}`, time: time || getDateStr(0), place, people: people || '지체들과 함께', content, date: getDateStr(0) });
+      }
       saveState();
       document.getElementById('fl-time').value = '';
       document.getElementById('fl-place').value = '';
@@ -3138,6 +3211,7 @@
                   <button onclick="toggleSermonApplied('${sm.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${sm.applied ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-stone-300'}">
                     ${sm.applied ? '✓ 적용 완료 (+30)' : '적용 체크'}
                   </button>
+                  <button onclick="editSermonLog('${sm.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-600 hover:text-slate-900 border border-stone-300 bg-white">수정</button>
                   <button onclick="deleteSermonLog('${sm.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-400 hover:text-[#991B1B] border border-stone-200">삭제</button>
                 </div>
               </div>
@@ -3192,6 +3266,7 @@
                 <button onclick="toggleQtAppliedArchive('${q.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${q.applied ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-stone-300'}">
                   ${q.applied ? '✓ 적용됨 (+20)' : '적용 체크'}
                 </button>
+                <button onclick="editQtLog('${q.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-600 hover:text-slate-900 border border-stone-300 bg-white">수정</button>
                 <button onclick="deleteQtLog('${q.id}')" class="px-2 py-1 rounded-lg text-[11px] text-slate-400 hover:text-[#991B1B] border border-stone-200">삭제</button>
               </div>
             </div>
@@ -3222,13 +3297,39 @@
       showToast(q.applied ? '묵상 적용 완료! (+20점 추가)' : '적용 체크가 해제되었습니다.');
     };
 
+        let editingQtId = null;
+    function resetQtForm() {
+      editingQtId = null;
+      document.getElementById('qt-decision-input').value = '';
+      document.getElementById('qt-applied-check').checked = false;
+      document.getElementById('qt-date-input').value = getDateStr(0);
+      document.getElementById('btn-add-qt').textContent = '묵상 기록';
+      document.getElementById('btn-cancel-qt').classList.add('hidden');
+    }
+    document.getElementById('btn-cancel-qt').addEventListener('click', resetQtForm);
+    window.editQtLog = function(id) {
+      const q = (state.qtLogs || []).find(x => x.id === id);
+      if (!q) return;
+      editingQtId = id;
+      document.getElementById('qt-date-input').value = q.date || getDateStr(0);
+      document.getElementById('qt-decision-input').value = q.decision || '';
+      document.getElementById('qt-applied-check').checked = !!q.applied;
+      document.getElementById('btn-add-qt').textContent = '수정 완료';
+      document.getElementById('btn-cancel-qt').classList.remove('hidden');
+    };
     document.getElementById('btn-add-qt').addEventListener('click', () => {
       const decision = document.getElementById('qt-decision-input').value.trim();
       const applied = document.getElementById('qt-applied-check').checked;
       if (!decision) { showToast('묵상 결단 내용을 입력해 주세요.'); return; }
       if (!Array.isArray(state.qtLogs)) state.qtLogs = [];
       const qtDate = document.getElementById('qt-date-input').value || getDateStr(0);
-      state.qtLogs.unshift({ id: `qt_${Date.now()}`, decision, applied, date: qtDate });
+      if (editingQtId) {
+        const idx = state.qtLogs.findIndex(x => x.id === editingQtId);
+        if (idx >= 0) state.qtLogs[idx] = { id: editingQtId, decision, applied, date: qtDate };
+        resetQtForm();
+      } else {
+        state.qtLogs.unshift({ id: `qt_${Date.now()}`, decision, applied, date: qtDate });
+      }
       saveState();
       document.getElementById('qt-decision-input').value = '';
       document.getElementById('qt-applied-check').checked = false;
@@ -3236,6 +3337,62 @@
       renderQtArchive();
       showToast(`묵상 기록 완료! (+${10 + (applied ? 20 : 0)}점)`);
     });
+
+    let editingEvId = null;
+
+    function resetEvForm() {
+      editingEvId = null;
+      document.getElementById('ev-name').value = '';
+      document.getElementById('ev-relation').value = '';
+      ['effort','invite','reg','baptism'].forEach(k => {
+        document.getElementById('ev-chk-' + k).checked = false;
+        document.getElementById('ev-date-' + k).value = '';
+      });
+      document.getElementById('btn-add-evangelism').textContent = '태신자 등록하기';
+      document.getElementById('btn-cancel-evangelism').classList.add('hidden');
+    }
+
+    document.getElementById('btn-cancel-evangelism').addEventListener('click', resetEvForm);
+
+    window.addEvangelismEffort = function(id) {
+      const ev = (state.evangelisms || []).find(x => x.id === id);
+      if (!ev) return;
+      const cur = getEvangelismEffortCount(ev);
+      ev.effortCount = cur + 1;
+      ev.effort = true;
+      ev.effortDate = getDateStr(0);
+      if (!Array.isArray(ev.effortDates)) ev.effortDates = [];
+      ev.effortDates.push(getDateStr(0));
+      saveState();
+      renderAll();
+      showToast(`${ev.name}님 전도 노력 +10점 누적! (총 ${ev.effortCount}회)`);
+    };
+
+    window.editEvangelism = function(id) {
+      const ev = (state.evangelisms || []).find(x => x.id === id);
+      if (!ev) return;
+      editingEvId = id;
+      document.getElementById('ev-name').value = ev.name || '';
+      document.getElementById('ev-relation').value = ev.relation || '';
+      document.getElementById('ev-chk-effort').checked = getEvangelismEffortCount(ev) > 0;
+      document.getElementById('ev-date-effort').value = ev.effortDate || '';
+      document.getElementById('ev-chk-invite').checked = !!ev.invite;
+      document.getElementById('ev-date-invite').value = ev.inviteDate || '';
+      document.getElementById('ev-chk-reg').checked = !!ev.reg;
+      document.getElementById('ev-date-reg').value = ev.regDate || '';
+      document.getElementById('ev-chk-baptism').checked = !!ev.baptism;
+      document.getElementById('ev-date-baptism').value = ev.baptismDate || '';
+      document.getElementById('btn-add-evangelism').textContent = '태신자 수정 완료';
+      document.getElementById('btn-cancel-evangelism').classList.remove('hidden');
+    };
+
+    window.deleteEvangelism = function(id) {
+      state.evangelisms = (state.evangelisms || []).filter(x => x.id !== id);
+      if (editingEvId === id) resetEvForm();
+      saveState();
+      renderAll();
+      showToast('태신자 기록이 삭제되었습니다.');
+    };
 
     window.toggleEvStage = function(id, stage) {
       const ev = (state.evangelisms || []).find(x => x.id === id);
@@ -3255,26 +3412,46 @@
       const invite = document.getElementById('ev-chk-invite').checked;
       const reg = document.getElementById('ev-chk-reg').checked;
       const baptism = document.getElementById('ev-chk-baptism').checked;
-      const evObj = {
-        id: `ev_${Date.now()}`,
-        name,
-        relation,
-        effort, effortDate: document.getElementById('ev-date-effort').value || (effort ? getDateStr(0) : ''),
-        invite, inviteDate: document.getElementById('ev-date-invite').value || (invite ? getDateStr(0) : ''),
-        reg, regDate: document.getElementById('ev-date-reg').value || (reg ? getDateStr(0) : ''),
-        baptism, baptismDate: document.getElementById('ev-date-baptism').value || (baptism ? getDateStr(0) : '')
-      };
       if (!Array.isArray(state.evangelisms)) state.evangelisms = [];
-      state.evangelisms.unshift(evObj);
-      saveState();
-      document.getElementById('ev-name').value = '';
-      document.getElementById('ev-relation').value = '';
-      ['effort','invite','reg','baptism'].forEach(k => {
-        document.getElementById('ev-chk-' + k).checked = false;
-        document.getElementById('ev-date-' + k).value = '';
-      });
-      renderAll();
-      showToast(`태신자 '${name}' 등록 완료! (+${getEvangelismScore(evObj).toLocaleString()}점)`);
+
+      if (editingEvId) {
+        const idx = state.evangelisms.findIndex(x => x.id === editingEvId);
+        if (idx >= 0) {
+          const prev = state.evangelisms[idx];
+          const prevCnt = getEvangelismEffortCount(prev);
+          const effCnt = effort ? Math.max(1, prevCnt) : 0;
+          state.evangelisms[idx] = {
+            ...prev,
+            name, relation,
+            effort, effortCount: effCnt,
+            effortDate: document.getElementById('ev-date-effort').value || prev.effortDate || (effort ? getDateStr(0) : ''),
+            invite, inviteDate: document.getElementById('ev-date-invite').value || (invite ? getDateStr(0) : ''),
+            reg, regDate: document.getElementById('ev-date-reg').value || (reg ? getDateStr(0) : ''),
+            baptism, baptismDate: document.getElementById('ev-date-baptism').value || (baptism ? getDateStr(0) : '')
+          };
+        }
+        resetEvForm();
+        saveState();
+        renderAll();
+        showToast('태신자 정보가 수정되었습니다.');
+      } else {
+        const effDate = document.getElementById('ev-date-effort').value || (effort ? getDateStr(0) : '');
+        const evObj = {
+          id: `ev_${Date.now()}`,
+          name, relation,
+          effort, effortCount: effort ? 1 : 0,
+          effortDate: effDate,
+          effortDates: effort ? [effDate] : [],
+          invite, inviteDate: document.getElementById('ev-date-invite').value || (invite ? getDateStr(0) : ''),
+          reg, regDate: document.getElementById('ev-date-reg').value || (reg ? getDateStr(0) : ''),
+          baptism, baptismDate: document.getElementById('ev-date-baptism').value || (baptism ? getDateStr(0) : '')
+        };
+        state.evangelisms.unshift(evObj);
+        resetEvForm();
+        saveState();
+        renderAll();
+        showToast(`태신자 '${name}' 등록 완료! (+${getEvangelismScore(evObj).toLocaleString()}점)`);
+      }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
